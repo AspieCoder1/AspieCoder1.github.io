@@ -1,52 +1,51 @@
-# [Hugo Academic CV Theme](https://github.com/HugoBlox/theme-academic-cv)
+# Luke Braithwaite: academic CV website
 
-[![Screenshot](.github/preview.webp)](https://hugoblox.com/templates/)
+My personal academic website, built with [Hugo](https://gohugo.io) and the [HugoBlox Kit](https://github.com/HugoBlox/kit) Academic CV template, and deployed to GitHub Pages.
 
-The Hugo **Academic CV Template** empowers you to easily create your job-winning online resumé, showcase your academic publications, and create online courses or knowledge bases to grow your audience.
+## Project layout
 
-[![Get Started](https://img.shields.io/badge/-Get%20started-ff4655?style=for-the-badge)](https://hugoblox.com/templates/)
-[![Discord](https://img.shields.io/discord/722225264733716590?style=for-the-badge)](https://discord.com/channels/722225264733716590/742892432458252370/742895548159492138)  
-[![Twitter Follow](https://img.shields.io/twitter/follow/GetResearchDev?label=Follow%20on%20Twitter)](https://twitter.com/GetResearchDev)
+| Path | What lives there |
+|---|---|
+| `data/authors/me.yaml` | My profile: bio, role, education, experience, skills and social links |
+| `content/_index.md` | Homepage sections (biography, publications, talks) |
+| `content/publications/` | Publications (generated from `publications.bib`, see below) |
+| `content/events/` | Talks |
+| `content/experience.md` | Experience page |
+| `static/uploads/` | CV, thesis and dissertation PDFs |
+| `static/slides/` | Talk slides |
+| `config/_default/` | Site, theme (`params.yaml`), menu and module configuration |
 
-️**Trusted by 250,000+ researchers, educators, and students.** Highly customizable via the integrated **no-code, Hugo Blox Builder**, making every site truly personalized ⭐⭐⭐⭐⭐
+## Local development
 
-Easily write technical content with plain text Markdown, LaTeX math, diagrams, RMarkdown, or Jupyter, and import publications from BibTeX.
+Requirements: [Hugo extended](https://gohugo.io/installation/) **0.161.1** (the version pinned in `hugoblox.yaml`), Go, and Node.js 20 or newer.
 
-[Check out the latest demo](https://academic-demo.netlify.app/) of what you'll get in less than 10 minutes, or [get inspired by our academics and research groups](https://hugoblox.com/creators/).
+```sh
+npm install        # Tailwind CSS v4 CLI and Pagefind
+npm run dev        # live-reloading server at http://localhost:1313
+npm run build      # production build into public/ plus the search index
+```
 
-The integrated [**Hugo Blox Builder**](https://hugoblox.com) and CMS makes it easy to create a beautiful website for free. Edit your site in the CMS (or your favorite editor), generate it with [Hugo](https://github.com/gohugoio/hugo), and deploy with GitHub or Netlify. Customize anything on your site with widgets, light/dark themes, and language packs.
+> [!WARNING]
+> Hugo 0.162.0 fails to build the current HugoBlox Kit theme (`build_links.html`: "assignment to entry in nil map"). Stay on 0.161.1 until the theme is fixed upstream.
 
-- 👉 [**Get Started**](https://hugoblox.com/templates/)
-- 📚 [View the **documentation**](https://docs.hugoblox.com/)
-- 💬 [Chat with the **Hugo Blox Builder community**](https://discord.gg/z8wNYzb) or [**Hugo community**](https://discourse.gohugo.io)
-- 🐦 Twitter: [@GetResearchDev](https://twitter.com/GetResearchDev) [@GeorgeCushen](https://twitter.com/GeorgeCushen) [#MadeWithHugoBlox](https://twitter.com/search?q=%23MadeWithHugoBlox&src=typed_query)
-- ⬇️ **Automatically import your publications from BibTeX** with the [Hugo Academic CLI](https://github.com/GetRD/academic-file-converter)
-- 💡 [Suggest an improvement](https://github.com/HugoBlox/hugo-blox-builder/issues)
-- ⬆️ **Updating?** View the [Update Guide](https://docs.hugoblox.com/reference/update/) and [Release Notes](https://github.com/HugoBlox/hugo-blox-builder/releases)
+## Adding publications
 
-## We ask you, humbly, to support this open source movement
+Add the BibTeX entry to `publications.bib` and push to `main`. The **Import Publications From Bibtex** workflow converts it with the [academic](https://github.com/GetRD/academic-file-converter) CLI and opens a pull request that adds the new page under `content/publications/`.
 
-Today we ask you to defend the open source independence of the Hugo Blox Builder and themes 🐧
+## Deployment
 
-We're an open source movement that depends on your support to stay online and thriving, but 99.9% of our creators don't give; they simply look the other way.
+Every push to `main` runs `.github/workflows/publish.yaml`, which builds the site with Hugo, generates the Pagefind search index and deploys to GitHub Pages.
 
-### [❤️ Click here to become a Sponsor, unlocking awesome perks such as _exclusive academic templates and blocks_](https://hugoblox.com/sponsor/)
+## Upgrading the theme
 
-<!--
-<p align="center"><a href="https://hugoblox.com/templates/" target="_blank" rel="noopener"><img src="https://hugoblox.com/uploads/readmes/academic_logo_200px.png" alt="Hugo Academic Theme for Hugo Blox Builder"></a></p>
--->
+The theme is a Hugo module, `github.com/HugoBlox/kit/modules/blox`, pinned in `go.mod`. To upgrade it:
 
-## Demo image credits
+```sh
+HBX_TELEMETRY_DISABLED=1 npx hugoblox@latest upgrade
+```
 
-- [Unsplash](https://unsplash.com)
+Then check the site builds locally before pushing. If the upgrade needs a newer Hugo, update the version in `hugoblox.yaml` and in `WC_HUGO_VERSION` in `.github/workflows/publish.yaml`.
 
-## Latest news
+## Licence
 
-<!--START_SECTION:news-->
-
-- [Easily make an academic CV website to get more cites and grow your audience 🚀](https://hugoblox.com/blog/easily-make-academic-website/)
-- [What&#39;s new in v5.2?](https://hugoblox.com/blog/whats-new-in-v5.2/)
-- [What&#39;s new in v5.1?](https://hugoblox.com/blog/whats-new-in-v5.1/)
-- [Version 5.0 (February 2021)](https://hugoblox.com/blog/version-5.0-february-2021/)
-- [Version 5.0 Beta 3 (February 2021)](https://hugoblox.com/blog/version-5.0-beta-3-february-2021/)
-<!--END_SECTION:news-->
+The site's code is based on the HugoBlox template (MIT, see `LICENSE.md`). Site content is licensed as stated in the site footer.

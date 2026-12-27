@@ -24,7 +24,7 @@ all_day: false
 # Schedule page publish date (NOT talk date).
 publishDate: '2017-01-01T00:00:00Z'
 
-authors: [admin]
+authors: [me]
 tags: []
 
 # Is this a featured talk? (true/false)
@@ -36,16 +36,14 @@ image:
   focal_point: Right
 
 links:
-  - name: URL
+  - type: site
     url: 'https://talks.cam.ac.uk/talk/index/221617'
+  - type: slides
+    url: '/slides/sheaves_for_heterogeneous_data.pdf'
   # - icon: twitter
   #   icon_pack: fab
   #   name: Follow
   #   url: https://twitter.com/georgecushen
-url_code: ''
-url_pdf: ''
-url_slides: 'slides/sheaves_for_heterogeneous_data.pdf'
-url_video: ''
 
 # Markdown Slides (optional).
 #   Associate this talk with Markdown slides.
