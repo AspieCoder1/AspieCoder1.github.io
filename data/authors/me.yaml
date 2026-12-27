@@ -7,13 +7,9 @@
 "is_owner": true
 "role": "Fullstack Software Engineer L4"
 "bio": |
-  I am a Fullstack Software Engineer at [PolyAI](https://poly.ai/), where I have worked since September 2024 building conversational AI systems for customer service. I joined PolyAI as a Forward Deployed AI Engineer before moving into my current fullstack role.
+  I'm a Fullstack Software Engineer at [PolyAI](https://poly.ai/), on the Runtime team building the real-time distributed systems behind our voice and multi-modal conversational AI. I also drive our telephony roadmap and SIP infrastructure.
 
-  Before PolyAI I completed an MPhil in Advanced Computer Science at the University of Cambridge as a member of [Peterhouse](https://www.pet.cam.ac.uk), graduating with a Distinction.
-  My research explored sheaf-based graph neural networks for processing heterogeneous graph data and was supervised by [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/).
-
-  Before that I completed my undergrad in computer science at the [University of Manchester](https://www.manchester.ac.uk/) where I graduated with first-class honours.
-  My dissertation was supervised by [Professor Gavin Brown](https://profgavinbrown.github.io/) and explored how the bias-variance tradeoff can be used to describe the performance of machine learning models.
+  Before PolyAI I completed an MPhil in Advanced Computer Science at the University of Cambridge ([Peterhouse](https://www.pet.cam.ac.uk)), where my research with [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/) explored sheaf-based graph neural networks for heterogeneous graph data.
 "affiliations":
   - "name": "PolyAI"
     "url": "https://poly.ai/"
@@ -41,6 +37,7 @@
 "education":
   - "institution": "University of Cambridge"
     "degree": "MPhil Advanced Computer Science"
+    "year": "October 2023 – June 2024"
     "start": "2023-10-01"
     "end": "2024-06-30"
     "summary": "**Grade:** Distinction
@@ -55,6 +52,7 @@
       "text": "Read Thesis"
   - "institution": "University of Manchester"
     "degree": "BSc(Hons) Computer Science"
+    "year": "October 2020 – June 2023"
     "start": "2020-10-01"
     "end": "2023-06-30"
     "summary": "**Grade:** First class honours
@@ -71,57 +69,45 @@
   - "role": "Fullstack Software Engineer L4"
     "org": "PolyAI"
     "start": "2026-07-01"
+    "summary": "Software engineer on the Runtime team building the real-time distributed systems that power our voice and multi-modal conversations around the globe. I also drive our telephony roadmap and its underlying infrastructure to ensure we can deliver a reliable, low-latency SIP stack that handles millions of calls a month."
   - "role": "Forward Deployed AI Engineer L4"
     "org": "PolyAI"
     "start": "2026-03-01"
     "end": "2026-07-01"
+    "summary": "Seconded to the product engineering team to work on features for the Dialog Studio platform.
+
+      - Designed and built a self-serve telephony feature that lets clients handle telephony and call centre integration themselves, natively in the platform.
+
+      - Handled the infrastructure and cluster setup to stand up the new PLG cluster for the release of the self-serve platform.
+
+      - Led the introduction of improved alerting and monitoring for Dialog Studio, which surfaced performance issues whose fixes reduced service memory pressure by 50%.
+
+      - On the team that built the initial Wren feature, a dialog agent for designing, building and continuously optimising conversational agents on the platform."
   - "role": "Forward Deployed AI Engineer L3"
     "org": "PolyAI"
     "start": "2024-09-16"
     "end": "2026-03-01"
-    "summary": "Member of the AI deployments team responsible for creating conversational AI systems for customer services."
+    "summary": "Responsibilities include:
+
+      - Developing AI-powered voice chatbots to optimise customers' call centre operations.
+
+      - Owning and managing telephony integrations for all EU projects, as well as the more complex integrations across the company.
+
+      - Designing and developing tooling to automate telephony provisioning, making telephony self-serve for clients and engineers across the organisation.
+
+      - Developing tooling to automate test rewriting, reducing the time to rewrite tests by around 50%.
+
+      - Designing a new CI/CD system to automate deployment of a client-facing web application, allowing outside stakeholders to deploy changes quickly."
   - "role": "Casual Project Assistant (Software Engineer)"
     "org": "The University of Manchester (Imago Software)"
     "start": "2023-08-01"
     "end": "2023-10-01"
-    "summary": "Responsibilities include:
-
-      - Developing a Class 2 (Software) medical application that used ML to predict hyperglycemia episodes.
-
-      - Automating microservice deployment to AWS using Elastic Container Services to reduce deployment time.
-
-      - Converting existing ML codebase to Flask microservices with a REST API.
-
-      - Containerising existing services with Docker for AWS deployment.
-
-      - Documenting design and security decisions to comply with regulatory requirements."
+    "summary": "Worked on a Class 2 (Software) medical application that used ML to predict hyperglycaemia episodes, converting the ML codebase into containerised Flask microservices and automating their deployment to AWS ECS."
   - "role": "Graduate Software Engineer (Intern) — Machine Learning and Data"
     "org": "THG"
     "start": "2022-06-01"
     "end": "2022-09-30"
-    "summary": "Responsibilities include:
-
-      - Deploying and developing Kubeflow pipelines on GCP’s VertexAI for production models and experiments.
-
-      - Developing a personalised recommendation system with the NVIDIA Merlin deep learning framework to assess replacing the existing recommendation system.
-
-      - Developing a probabilistic simulation of server demand for the cloud services division.
-
-      - Presenting simulation results back to cloud team to optimise stock-on-hand."
-  - "role": "Software Engineer"
-    "org": "Imago, the student software company"
-    "start": "2022-01-01"
-    "end": "2022-06-30"
-    "summary": "Laid the foundations for open sourcing a research application for automating data cleaning produced by the Department of Computer Science.
-
-      - Documented a large legacy Java codebase from scratch.
-
-      - Designed how the application could be rearchitected into a component pipeline with support for data streams, and refactored the code to Kotlin."
-  - "role": "Freelance Software Engineer"
-    "org": "Manchester Economic Forecasting Ltd"
-    "start": "2021-06-01"
-    "end": "2022-02-28"
-    "summary": "Sole developer on a full-stack, data-driven React.js application that lets economics students explore economic and climate data. Set up service workers and caching to cut initial load time by 40%."
+    "summary": "Machine learning team intern. Built Kubeflow pipelines on GCP Vertex AI to automate data processing and model training, and prototyped a personalised recommendation system with NVIDIA Merlin."
 "skills":
   - "items":
       - "label": "Python"
