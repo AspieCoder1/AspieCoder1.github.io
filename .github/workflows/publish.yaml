@@ -8,6 +8,9 @@ on:
   # Trigger the workflow every time you push to the `main` branch
   push:
     branches: ['main']
+  # Build (without deploying) on pull requests so broken builds are caught before merging
+  pull_request:
+    branches: ['main']
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
@@ -18,7 +21,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: 'pages'
+  # PR builds get their own group so they never queue behind or block a deploy
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -68,7 +72,7 @@ jobs:
 
   # Deploy website to GitHub Pages hosting
   deploy:
-    if: github.repository_owner != 'HugoBlox'
+    if: github.repository_owner != 'HugoBlox' && github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
