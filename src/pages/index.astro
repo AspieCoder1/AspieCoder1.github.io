@@ -6,11 +6,11 @@ import PaperItem from '../components/PaperItem.astro';
 import Section from '../components/Section.astro';
 import TalkItem from '../components/TalkItem.astro';
 import avatar from '../assets/avatar.png';
-import { authorList, md, monthYear, papers, profile, talks } from '../lib/data';
-import { image } from '../lib/images';
+import { papers, profile, talks } from '../lib/content';
+import { authorList, md, monthYear } from '../lib/format';
 
 const featured = papers.find((p) => p.featured);
-const featuredImage = image('papers', featured?.image);
+const featuredImage = featured?.image;
 ---
 <Base>
   <section id="about" class="pt-14 sm:pt-20">

@@ -24,30 +24,31 @@ npm run preview   # serve dist/
 | `src/assets/` | Avatar, paper figures and talk images (resized and converted to WebP at build) |
 | `public/uploads/`, `public/slides/` | PDFs (thesis, dissertation, slides), served as-is |
 
-`bio` and experience/education `summary` fields are Markdown.
+`bio` and experience/education `summary` fields are Markdown. Image paths (`image:`) are relative to the YAML file, e.g. `../assets/talks/slide.png`.
 
-The YAML files are checked against [Zod](https://zod.dev) schemas in `src/lib/schema.ts` when the site builds. A misspelled field, a date not written `YYYY-MM-DD` (or `YYYY-MM-DDTHH:MM` for talks), a link that isn't `https://`, `mailto:` or a site path, or an end date before its start stops the build with a message naming the file and field:
+The files are loaded as Astro [content collections](https://docs.astro.build/en/guides/content-collections/) (`src/content.config.ts`) and checked against the [Zod](https://zod.dev) schemas in `src/lib/schema.ts`. In dev, saving a file reloads it. These problems stop the build with a message naming the file and field:
 
-```
-Invalid src/data/profile.yaml:
-✖ must be a date written YYYY-MM-DD
-  → at experience[2].start
-```
+- a misspelled field
+- a date not written `YYYY-MM-DD` (or `YYYY-MM-DDTHH:MM` for talks)
+- an end date before its start
+- experience or education not listed newest first
+- a link that isn't `https://`, `mailto:` or a site path
+- an image file that doesn't exist
 
 ## Adding a paper
 
 Add its BibTeX entry to `src/data/publications.bib`. To feature it on the homepage or give it a figure, add its citation key to `src/data/papers.yaml` and put the image in `src/assets/papers/`.
 
-`src/lib/bibtex.ts` is a small BibTeX parser. For each entry it produces:
+The BibTeX is read by [`@retorquere/bibtex-parser`](https://github.com/retorquere/bibtex-parser), the parser behind Zotero's Better BibTeX. It converts LaTeX (`Li{\`o}`, `$\times$`, `\emph{…}`) to plain text and understands names like "van der Waals, Johannes" and `{Google DeepMind}`. Titles keep the case they are written in. `src/lib/papers.ts` turns each entry into:
 
-- **Authors**: "Last, First and …" turned into "First Last", with my name in bold
+- **Authors**: "First Last", with my name in bold
 - **Venue**: `booktitle`/`journal`, or "arXiv preprint arXiv:…" for arXiv entries
 - **Date**: biblatex `date`, or `year` + `month`, used to sort newest first
 - **Links**: `pdf`, arXiv `eprint`, `doi` and `url`
 - **Abstract**
-- **Cite**: a cleaned BibTeX entry without `file`, `abstract`, `urldate` and `keywords`, so local Zotero paths are never published
+- **Cite**: the entry's original BibTeX in the usual field order, without `file`, `abstract`, `urldate` and `keywords`, so local Zotero paths are never published
 
-LaTeX accents (`Li{\`o}`), `--` dashes and simple maths like `$\times$` become plain Unicode.
+A bare `%` in BibTeX starts a comment and silently cuts off the rest of the line. PMLR's exports contain these, so the build stops and asks for `\%` instead.
 
 ## Tests
 
@@ -57,7 +58,7 @@ npm run test:site   # builds the site, then checks the pages in dist/
 npm run test:watch  # re-runs unit tests as you edit
 ```
 
-- `tests/unit/bibtex.test.ts`: the BibTeX parser, LaTeX clean-up, author names, dates and Cite output.
+- `tests/unit/papers.test.ts`: BibTeX to papers: LaTeX clean-up, author names, dates, venues, links, Cite output and errors.
 - `tests/unit/schema.test.ts`: the real content files pass the Zod schemas, and the schemas reject misspelled fields, bad dates and links, and end dates before starts.
 - `tests/unit/data.test.ts`: checks across files in `src/data/`:
   - newest-first order
@@ -84,11 +85,14 @@ src/
   pages/experience.astro    experience and education timeline
   layouts/Base.astro        <head>, header, footer, dark mode
   components/               Header (with mobile menu), PaperItem, TalkItem, LinkPills, Section
-  lib/data.ts               loads and validates the data files, date formatting
+  content.config.ts         content collections: profile, talks, papers
+  lib/content.ts            the collections' data, for pages
   lib/schema.ts             Zod schemas for the data files
-  lib/bibtex.ts             BibTeX parser
+  lib/papers.ts             BibTeX entries to papers
+  lib/format.ts             Markdown, dates, author lists
   styles/global.css         Tailwind setup
 tests/
+  content.ts                loads the content as the collections do, for tests
   unit/                     parser, formatting and content tests
   site/                     checks on the built site
 ```

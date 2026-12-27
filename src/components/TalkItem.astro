@@ -1,16 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import LinkPills from './LinkPills.astro';
-import { fullDate, time, type Talk } from '../lib/data';
-import { image } from '../lib/images';
+import type { Talk } from '../lib/content';
+import { fullDate, time } from '../lib/format';
 
 interface Props { talk: Talk }
 const { talk } = Astro.props;
-const img = image('talks', talk.image);
 ---
 <article class="grid gap-5 sm:grid-cols-[12rem_1fr]">
-  {img ? (
-    <Image src={img} alt="" widths={[384, 768]} sizes="(min-width: 640px) 12rem, 100vw" class="aspect-[16/10] w-full rounded-lg object-cover" />
+  {talk.image ? (
+    <Image src={talk.image} alt="" widths={[384, 768]} sizes="(min-width: 640px) 12rem, 100vw" class="aspect-[16/10] w-full rounded-lg object-cover" />
   ) : <div class="hidden sm:block" />}
   <div>
     <h3 class="font-serif text-lg font-semibold leading-snug text-gray-900 dark:text-white">{talk.title}</h3>

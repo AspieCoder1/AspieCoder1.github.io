@@ -1,15 +1,16 @@
 ---
 import LinkPills from './LinkPills.astro';
-import { authorList, type Paper } from '../lib/data';
+import { profile, type Paper } from '../lib/content';
+import { authorList } from '../lib/format';
 
 interface Props { paper: Paper }
 const { paper } = Astro.props;
 ---
 <article class="group">
   <h3 class="font-serif text-lg font-semibold leading-snug text-gray-900 dark:text-white">{paper.title}</h3>
-  <p class="mt-1 text-sm" set:html={authorList(paper.authors)} />
+  <p class="mt-1 text-sm" set:html={authorList(paper.authors, profile.name)} />
   <p class="mt-1 text-sm italic text-gray-500 dark:text-gray-400">
-    {paper.venue}{paper.date && <span class="not-italic">, {paper.date.getUTCFullYear()}</span>}
+    {paper.venue}<span class="not-italic">, {paper.date.getUTCFullYear()}</span>
   </p>
   <div class="mt-3 flex flex-wrap items-center gap-2">
     <LinkPills links={paper.links} />

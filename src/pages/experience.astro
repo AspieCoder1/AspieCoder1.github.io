@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import LinkPills from '../components/LinkPills.astro';
 import Section from '../components/Section.astro';
-import { dateRange, md, profile } from '../lib/data';
+import { profile } from '../lib/content';
+import { dateRange, md } from '../lib/format';
 
 const prose = 'prose prose-sm prose-gray mt-3 max-w-none dark:prose-invert prose-p:my-2 prose-ul:my-2 prose-li:my-0.5';
 ---
@@ -11,7 +12,7 @@ const prose = 'prose prose-sm prose-gray mt-3 max-w-none dark:prose-invert prose
     <ol class="relative space-y-10 border-l border-emerald-600/30 pl-6 dark:border-emerald-400/30">
       {profile.experience.map((job) => (
         <li class="relative">
-          <span class="absolute -left-[1.85rem] top-1.5 h-3 w-3 rounded-full border-2 border-emerald-600 bg-white dark:border-emerald-400 dark:bg-gray-950" />
+          <span class="absolute left-[-1.85rem] top-1.5 h-3 w-3 rounded-full border-2 border-emerald-600 bg-white dark:border-emerald-400 dark:bg-gray-950" />
           <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
             <h3 class="font-serif text-lg font-semibold text-gray-900 dark:text-white">{job.role}</h3>
             <p class="shrink-0 text-sm text-gray-500 dark:text-gray-400">{dateRange(job.start, job.end)}</p>
@@ -27,7 +28,7 @@ const prose = 'prose prose-sm prose-gray mt-3 max-w-none dark:prose-invert prose
     <ol class="relative space-y-10 border-l border-emerald-600/30 pl-6 dark:border-emerald-400/30">
       {profile.education.map((e) => (
         <li class="relative">
-          <span class="absolute -left-[1.85rem] top-1.5 h-3 w-3 rounded-full border-2 border-emerald-600 bg-white dark:border-emerald-400 dark:bg-gray-950" />
+          <span class="absolute left-[-1.85rem] top-1.5 h-3 w-3 rounded-full border-2 border-emerald-600 bg-white dark:border-emerald-400 dark:bg-gray-950" />
           <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
             <h3 class="font-serif text-lg font-semibold text-gray-900 dark:text-white">{e.degree}</h3>
             <p class="shrink-0 text-sm text-gray-500 dark:text-gray-400">{dateRange(e.start, e.end)}</p>

@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { papers, profile, talks } from '../../src/lib/data';
+import { papers, profile, talks } from '../content';
 
 const dist = path.join(process.cwd(), 'dist');
 const pages = { '/': 'index.html', '/experience/': 'experience/index.html' } as const;

@@ -1,9 +1,10 @@
-import fs from 'node:fs';
-import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import * as schema from '../../src/lib/schema';
+import { imagePath, papers as builtPapers, readYaml } from '../content';
 
-const readYaml = (name: string) => YAML.parse(fs.readFileSync(`src/data/${name}`, 'utf8'));
+const talksSchema = z.array(schema.talk(imagePath));
+const paperSchema = schema.paper(imagePath);
 const profile = readYaml('profile.yaml');
 const talks = readYaml('talks.yaml');
 const papers = readYaml('papers.yaml');
@@ -21,10 +22,23 @@ function errorFor(s: Parameters<typeof schema.validate>[0], value: unknown, file
 describe('the real content files', () => {
   it.each([
     ['profile.yaml', schema.profile, profile],
-    ['talks.yaml', schema.talks, talks],
+    ['talks.yaml', talksSchema, talks],
     ['papers.yaml', schema.paperSettings, papers],
   ] as const)('%s is valid', (file, s, value) => {
     expect(errorFor(s, value, file)).toBeUndefined();
+  });
+});
+
+describe('papers built from publications.bib', () => {
+  it.each(builtPapers.map((p) => [p.key, p]))('%s is valid', (key, p) => {
+    expect(errorFor(paperSchema, p, key)).toBeUndefined();
+  });
+
+  it('rejects a paper with leftover LaTeX, no authors or a non-https link', () => {
+    const p = builtPapers[0];
+    expect(errorFor(paperSchema, { ...p, title: 'A {Braced} Title' })).toMatch(/still contains LaTeX/);
+    expect(errorFor(paperSchema, { ...p, authors: [] })).toMatch(/needs at least one author/);
+    expect(errorFor(paperSchema, { ...p, links: [{ label: 'PDF', url: 'http://x.org' }] })).toMatch(/must be https/);
   });
 });
 
@@ -63,6 +77,10 @@ describe('profile schema', () => {
     expect(errorFor(schema.profile, { ...profile, name: '  ' })).toMatch(/must not be empty[\s\S]*→ at name/);
   });
 
+  it('rejects experience out of order', () => {
+    expect(errorFor(schema.profile, { ...profile, experience: [...profile.experience].reverse() })).toMatch(/list newest first[\s\S]*→ at experience/);
+  });
+
   it('rejects a description too long for search results', () => {
     expect(errorFor(schema.profile, { ...profile, description: 'x'.repeat(161) })).toMatch(/at most 160 characters/);
   });
@@ -72,15 +90,11 @@ describe('talks schema', () => {
   const withTalk = (changes: object) => [{ ...talks[0], ...changes }];
 
   it('rejects a time without the T separator', () => {
-    expect(errorFor(schema.talks, withTalk({ start: '2024-09-27 17:00' }))).toMatch(/YYYY-MM-DDTHH:MM[\s\S]*\[0\]\.start/);
+    expect(errorFor(talksSchema, withTalk({ start: '2024-09-27 17:00' }))).toMatch(/YYYY-MM-DDTHH:MM[\s\S]*\[0\]\.start/);
   });
 
   it('rejects a talk that ends before it starts', () => {
-    expect(errorFor(schema.talks, withTalk({ end: '2024-09-27T16:00' }))).toMatch(/end must be after start/);
-  });
-
-  it('rejects an image given as a path instead of a file name', () => {
-    expect(errorFor(schema.talks, withTalk({ image: 'src/assets/talks/x.png' }))).toMatch(/image file name/);
+    expect(errorFor(talksSchema, withTalk({ end: '2024-09-27T16:00' }))).toMatch(/end must be after start/);
   });
 });
 
@@ -100,6 +114,6 @@ describe('papers schema', () => {
 
 describe('error messages', () => {
   it('name the file', () => {
-    expect(errorFor(schema.talks, [{}], 'talks.yaml')).toMatch(/^Invalid src\/data\/talks\.yaml:/);
+    expect(errorFor(talksSchema, [{}], 'talks.yaml')).toMatch(/^Invalid src\/data\/talks\.yaml:/);
   });
 });
