@@ -41,6 +41,32 @@ Add its BibTeX entry to `src/data/publications.bib`. To feature it on the homepa
 
 LaTeX accents (`Li{\`o}`), `--` dashes and simple maths like `$\times$` become plain Unicode.
 
+## Tests
+
+```sh
+npm test            # parser, formatting and content checks (fast, no build needed)
+npm run test:site   # builds the site, then checks the pages in dist/
+npm run test:watch  # re-runs unit tests as you edit
+```
+
+- `tests/unit/bibtex.test.ts`: the BibTeX parser, LaTeX clean-up, author names, dates and Cite output.
+- `tests/unit/data.test.ts`: content in `src/data/`, including:
+  - valid, newest-first dates
+  - `papers.yaml` keys that exist in the BibTeX
+  - images and linked PDFs that exist
+  - my name spelled the same on every paper
+  - no LaTeX left in titles
+- `tests/site/site.test.ts`: the built pages, including:
+  - title, description and canonical URL
+  - no broken local links or anchors
+  - alt attributes on images
+  - external links that open safely in a new tab
+  - every paper, talk, role and degree present
+  - no `undefined` or `Invalid Date` shown
+  - no local Zotero paths published
+
+CI runs both suites on every pull request and before every deploy.
+
 ## Structure
 
 ```
@@ -52,6 +78,9 @@ src/
   lib/data.ts               loads the data files, date formatting
   lib/bibtex.ts             BibTeX parser
   styles/global.css         Tailwind setup
+tests/
+  unit/                     parser, formatting and content tests
+  site/                     checks on the built site
 ```
 
 ## Deployment

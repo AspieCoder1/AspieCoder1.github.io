@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "vitest run tests/unit",
+    "test:site": "astro build && vitest run tests/site",
+    "test:watch": "vitest tests/unit"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",
@@ -21,5 +24,8 @@
   },
   "volta": {
     "node": "22.24.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }

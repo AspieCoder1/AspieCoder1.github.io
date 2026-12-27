@@ -98,7 +98,11 @@ for (const key of Object.keys(paperSettings)) {
 
 // Formatting helpers
 
-export const md = (text?: string) => (text ? (marked.parse(text, { async: false }) as string) : '');
+/** Render Markdown, opening external links in a new tab like the rest of the site. */
+export const md = (text?: string) =>
+  text
+    ? (marked.parse(text, { async: false }) as string).replace(/<a href="(https?:[^"]*)"/g, '<a href="$1" target="_blank" rel="noopener"')
+    : '';
 
 const ukDate = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...opts });
 const toDate = (v: string | Date) => (v instanceof Date ? v : new Date(`${v}`.length <= 10 ? `${v}T00:00:00Z` : `${v}Z`));

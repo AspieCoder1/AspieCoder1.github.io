@@ -121,7 +121,8 @@ export function latexToText(value: string): string {
   s = s.replace(/---/g, '—').replace(/--/g, '–').replace(/~/g, '\u00A0');
   s = s.replace(/\$([^$]*)\$/g, '$1');
   s = s.replace(/[{}]/g, '');
-  return s.replace(/\s+/g, ' ').trim();
+  // Collapse ordinary whitespace only: `\s` would also eat the non-breaking spaces from `~`.
+  return s.replace(/[ \t\r\n]+/g, ' ').trim();
 }
 
 /** "Last, First and First Last" -> ["First Last", "First Last"] */
