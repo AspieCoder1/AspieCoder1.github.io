@@ -7,13 +7,9 @@
 "is_owner": true
 "role": "Fullstack Software Engineer L4"
 "bio": |
-  I am a Fullstack Software Engineer at [PolyAI](https://poly.ai/), where I have worked since September 2024 building conversational AI systems for customer service. I am on the Runtime team, building the real-time distributed systems behind our voice and multi-modal conversations, and I drive our telephony roadmap and SIP infrastructure. I joined PolyAI as a Forward Deployed AI Engineer before moving into my current role.
+  I'm a Fullstack Software Engineer at [PolyAI](https://poly.ai/), on the Runtime team building the real-time distributed systems behind our voice and multi-modal conversational AI. I also drive our telephony roadmap and SIP infrastructure.
 
-  Before PolyAI I completed an MPhil in Advanced Computer Science at the University of Cambridge as a member of [Peterhouse](https://www.pet.cam.ac.uk), graduating with a Distinction.
-  My research explored sheaf-based graph neural networks for processing heterogeneous graph data and was supervised by [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/).
-
-  Before that I completed my undergrad in computer science at the [University of Manchester](https://www.manchester.ac.uk/) where I graduated with first-class honours.
-  My dissertation was supervised by [Professor Gavin Brown](https://profgavinbrown.github.io/) and explored how the bias-variance tradeoff can be used to describe the performance of machine learning models.
+  Before PolyAI I completed an MPhil in Advanced Computer Science at the University of Cambridge ([Peterhouse](https://www.pet.cam.ac.uk)), where my research with [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/) explored sheaf-based graph neural networks for heterogeneous graph data.
 "affiliations":
   - "name": "PolyAI"
     "url": "https://poly.ai/"
