@@ -27,7 +27,7 @@ all_day: false
 # Schedule page publish date (NOT talk date).
 publishDate: '2017-01-01T00:00:00Z'
 
-authors: [admin]
+authors: [me]
 tags: []
 
 # Is this a featured talk? (true/false)
@@ -39,14 +39,8 @@ image:
   focal_point: Right
 
 links:
-  # - icon: twitter
-  #   icon_pack: fab
-  #   name: Follow
-  #   url: https://twitter.com/georgecushen
-url_code: ''
-url_pdf: ''
-url_slides: '/slides/pet_outreach_slides.pdf'
-url_video: ''
+  - type: slides
+    url: '/slides/pet_outreach_slides.pdf'
 
 # Markdown Slides (optional).
 #   Associate this talk with Markdown slides.

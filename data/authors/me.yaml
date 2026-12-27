@@ -1,0 +1,118 @@
+"schema": "hugoblox/author/v1"
+"slug": "me"
+"name":
+  "display": "Luke Braithwaite"
+  "given": "Luke"
+  "family": "Braithwaite"
+"is_owner": true
+"role": "Software Engineer III, AI Deployments"
+"bio": |
+  I am an MPhil Advanced Computer Science student at the University of Cambridge, Department of Computer Science and Technology as a member of [Peterhouse](https://www.pet.cam.ac.uk).
+  My research focused on exploring sheaf-based graph neural networks for processing heterogeneous graph data and is supervised by [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/).
+
+  Before this I completed my undergrad in computer science at the [University of Manchester](https://www.manchester.ac.uk/) where I graduated with first-class honours.
+  My dissertation was supervised by [Professor Gavin Brown](https://profgavinbrown.github.io/) and explored how the bias-variance tradeoff can be used to describe the performance on machine learning models.
+"affiliations":
+  - "name": "PolyAI"
+    "url": "https://poly.ai/"
+"ids":
+  "google_scholar": "gs4Ku0YAAAAJ"
+  "orcid": "0009-0001-6480-8776"
+"links":
+  - "icon": "at-symbol"
+    "url": "mailto:lukebraithwaite7@gmail.com"
+    "label": "E-mail Me"
+  - "icon": "brands/github"
+    "url": "https://github.com/AspieCoder1"
+  - "icon": "brands/linkedin"
+    "url": "https://www.linkedin.com/in/luke-braithwaite/"
+  - "icon": "academicons/google-scholar"
+    "url": "https://scholar.google.com/citations?user=gs4Ku0YAAAAJ&hl=en"
+  - "icon": "academicons/orcid"
+    "url": "https://orcid.org/0009-0001-6480-8776"
+"interests":
+  - "Machine Learning"
+  - "Geometric Deep Learning"
+  - "Graph Neural Networks"
+  - "Telephony"
+  - "Software Engineer"
+"education":
+  - "institution": "University of Cambridge"
+    "degree": "MPhil Advanced Computer Science"
+    "start": "2023-10-01"
+    "end": "2024-07-01"
+    "summary": "**Grade:** Distinction
+
+
+      **Modules taken:** Machine Learning and the Physical World, Principles of Machine Learning Systems, Machine Visual Perception, Theory of Deep Learning and Geometric Deep Learning.
+
+
+      **Thesis**: _HyperSheaf: a sheaf hypergraph library for heterogenenous data_ supervised by Professor Pietro Liò. **Grade:** 84%."
+    "button":
+      "url": "/uploads/MPhil_thesis.pdf"
+      "text": "Read Thesis"
+  - "institution": "University of Manchester"
+    "degree": "BSc(Hons) Computer Science"
+    "start": "2020-10-01"
+    "end": "2023-06-30"
+    "summary": "**Grade:** First class honours
+
+
+      **Relevant modules:** Data Science, Machine Learning, Natural Language Processing, Natural Language Understanding and Mathematical Topics in Machine Learning.
+
+
+      **Dissertation:** _Bias and variance for machine learning_ supervised by Professor Gavin Brown. **Grade:** 82%."
+    "button":
+      "url": "/uploads/BSc_dissertation.pdf"
+      "text": "Read Dissertation"
+"experience":
+  - "role": "Software Engineer III, AI Deployments"
+    "org": "PolyAI"
+    "start": "2024-09-16"
+    "summary": "Member of the AI deployments team responsible for creating conversational AI systems for customer services."
+  - "role": "Casual Project Assistant (Software Engineer)"
+    "org": "The University of Manchester (Imago Software)"
+    "start": "2023-08-01"
+    "end": "2023-10-01"
+    "summary": "Responsibilities include:
+
+      - Developing a Class 2 (Software) medical application that used ML to predict hyperglycemia episodes.
+
+      - Automating microservice deployment to AWS using Elastic Container Services to reduce deployment time.
+
+      - Converting existing ML codebase to Flask microservices with a REST API.
+
+      - Documenting design and security decisions to comply with regulatory requirements."
+  - "role": "Graduate Software Engineer (Intern) — Data and Machine Learning"
+    "org": "THG"
+    "start": "2022-08-01"
+    "end": "2022-10-01"
+    "summary": "Responsibilities include:
+
+      - Deploying and developing Kubeflow pipelines on GCP’s VertexAI for production models and experiments.
+
+      - Exploring transformers for product recommendation tasks across e-commerce divisions.
+
+      - Developing a probabilistic simulation of server demand for the cloud services division.
+
+      - Presenting simulation results back to cloud team to optimise stock-on-hand."
+"skills":
+  - "items":
+      - "label": "Python"
+        "level": 4
+        "icon": "code-bracket"
+      - "label": "Machine Learning"
+        "level": 5
+        "icon": "chart-bar"
+    "name": "Technical Skills"
+  - "items":
+      - "label": "Rowing"
+        "level": 3
+        "icon": "person-simple-walk"
+      - "label": "Cats"
+        "level": 5
+        "icon": "dog"
+      - "label": "Photography"
+        "level": 4
+        "icon": "camera"
+    "name": "Hobbies"
