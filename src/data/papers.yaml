@@ -1,0 +1,7 @@
+# Extra settings for papers in publications.bib, keyed by BibTeX citation key.
+#   featured: show as the large card at the top of the homepage
+#   image:    path relative to this file, e.g. ../assets/papers/figure.png
+#   code:     link to a code repository
+pmlr-v359-braithwaite26a:
+  featured: true
+  image: ../assets/papers/pmlr-v359-braithwaite26a.png

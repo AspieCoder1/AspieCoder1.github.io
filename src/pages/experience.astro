@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import LinkPills from '../components/LinkPills.astro';
+import Section from '../components/Section.astro';
+import { profile } from '../lib/content';
+import { dateRange, md } from '../lib/format';
+
+const prose = 'prose prose-sm prose-gray mt-3 max-w-none dark:prose-invert prose-p:my-2 prose-ul:my-2 prose-li:my-0.5';
+---
+<Base title="Experience" description={`Experience and education of ${profile.name}.`}>
+  <Section title="Experience">
+    <ol class="relative space-y-10 border-l border-emerald-600/30 pl-6 dark:border-emerald-400/30">
+      {profile.experience.map((job) => (
+        <li class="relative">
+          <span class="absolute left-[-1.85rem] top-1.5 h-3 w-3 rounded-full border-2 border-emerald-600 bg-white dark:border-emerald-400 dark:bg-gray-950" />
+          <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 class="font-serif text-lg font-semibold text-gray-900 dark:text-white">{job.role}</h3>
+            <p class="shrink-0 text-sm text-gray-500 dark:text-gray-400">{dateRange(job.start, job.end)}</p>
+          </div>
+          <p class="text-emerald-700 dark:text-emerald-400">{job.organisation}</p>
+          {job.summary && <div class={prose} set:html={md(job.summary)} />}
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section title="Education">
+    <ol class="relative space-y-10 border-l border-emerald-600/30 pl-6 dark:border-emerald-400/30">
+      {profile.education.map((e) => (
+        <li class="relative">
+          <span class="absolute left-[-1.85rem] top-1.5 h-3 w-3 rounded-full border-2 border-emerald-600 bg-white dark:border-emerald-400 dark:bg-gray-950" />
+          <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 class="font-serif text-lg font-semibold text-gray-900 dark:text-white">{e.degree}</h3>
+            <p class="shrink-0 text-sm text-gray-500 dark:text-gray-400">{dateRange(e.start, e.end)}</p>
+          </div>
+          <p class="text-emerald-700 dark:text-emerald-400">{e.institution}</p>
+          {e.summary && <div class={prose} set:html={md(e.summary)} />}
+          {e.link && <div class="mt-3"><LinkPills links={[e.link]} /></div>}
+        </li>
+      ))}
+    </ol>
+  </Section>
+</Base>

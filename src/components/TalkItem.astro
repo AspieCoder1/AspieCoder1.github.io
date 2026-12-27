@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import LinkPills from './LinkPills.astro';
+import type { Talk } from '../lib/content';
+import { fullDate, time } from '../lib/format';
+
+interface Props { talk: Talk }
+const { talk } = Astro.props;
+---
+<article class="grid gap-5 sm:grid-cols-[12rem_1fr]">
+  {talk.image ? (
+    <Image src={talk.image} alt="" widths={[384, 768]} sizes="(min-width: 640px) 12rem, 100vw" class="aspect-[16/10] w-full rounded-lg object-cover" />
+  ) : <div class="hidden sm:block" />}
+  <div>
+    <h3 class="font-serif text-lg font-semibold leading-snug text-gray-900 dark:text-white">{talk.title}</h3>
+    <p class="mt-1 text-sm">
+      {talk.event}{talk.location && <> · {talk.location}</>}
+    </p>
+    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+      {fullDate(talk.start)}, {time(talk.start)}{talk.end && <>–{time(talk.end)}</>}
+    </p>
+    {talk.summary && <p class="mt-2 text-sm">{talk.summary}</p>}
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      {talk.links && <LinkPills links={talk.links} />}
+      {talk.abstract && (
+        <details class="min-w-0 open:basis-full">
+          <summary class="inline-block cursor-pointer list-none rounded-full border border-gray-300 px-2.5 py-0.5 text-xs font-medium hover:border-gray-500 dark:border-gray-700 dark:hover:border-gray-500">Abstract</summary>
+          <p class="mt-3 text-sm leading-relaxed">{talk.abstract}</p>
+        </details>
+      )}
+    </div>
+  </div>
+</article>

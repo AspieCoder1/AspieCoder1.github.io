@@ -1,6 +1,12 @@
+# Licence
+
+## Code
+
+The source code of this website (everything outside the content listed below) is released under the MIT License.
+
 MIT License
 
-Copyright (c) 2023-present George Cushen (https://georgecushen.com/)
+Copyright (c) 2026 Luke Braithwaite
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +25,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Content
+
+The MIT License does not cover the site's content: the text and data in `src/data/`, the images in `src/assets/`, and the documents in `public/uploads/` and `public/slides/`. This content is © Luke Braithwaite, all rights reserved, unless a file says otherwise. Published papers remain under the terms of their publishers and co-authors.
+
+If you reuse this site's code as a template, replace the content with your own.
