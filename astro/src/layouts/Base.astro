@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { profile } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = profile.description } = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : profile.name;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.png" />
+    <script is:inline>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      const saved = localStorage.getItem('theme');
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    </script>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-700 antialiased dark:bg-gray-950 dark:text-gray-300">
+    <Header />
+    <main class="mx-auto max-w-4xl px-5 sm:px-8">
+      <slot />
+    </main>
+    <footer class="mx-auto mt-24 max-w-4xl border-t border-gray-200 px-5 py-8 text-sm text-gray-500 sm:px-8 dark:border-gray-800">
+      © {new Date().getFullYear()} {profile.name}
+    </footer>
+  </body>
+</html>

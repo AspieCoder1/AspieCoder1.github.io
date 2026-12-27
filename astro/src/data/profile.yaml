@@ -1,0 +1,94 @@
+# Profile: shown on the homepage and the Experience page.
+# `bio` and `summary` fields are Markdown. Dates are YYYY-MM-DD; omit `end` for a current role.
+
+name: Luke Braithwaite
+role: Fullstack Software Engineer L4
+organisation:
+  name: PolyAI
+  url: https://poly.ai/
+location: London, UK
+description: Software engineer at PolyAI working on conversational AI, with research interests in graph representation learning and geometric deep learning.
+bio: |
+  I'm a Fullstack Software Engineer at [PolyAI](https://poly.ai/), on the Runtime team building the real-time distributed systems behind our voice and multi-modal conversational AI. I also drive our telephony roadmap and SIP infrastructure.
+
+  Before PolyAI I completed an MPhil in Advanced Computer Science at the University of Cambridge ([Peterhouse](https://www.pet.cam.ac.uk)), where my research with [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/) explored sheaf-based graph neural networks for heterogeneous graph data.
+links:
+  - label: Email
+    url: mailto:lukebraithwaite7@gmail.com
+  - label: GitHub
+    url: https://github.com/AspieCoder1
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/luke-braithwaite/
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=gs4Ku0YAAAAJ&hl=en
+  - label: ORCID
+    url: https://orcid.org/0009-0001-6480-8776
+interests:
+  - Machine Learning
+  - Geometric Deep Learning
+  - Graph Neural Networks
+  - Telephony
+  - Software Engineer
+experience:
+  - role: Fullstack Software Engineer L4
+    organisation: PolyAI
+    start: 2026-07-01
+    summary: Software engineer on the Runtime team building the real-time distributed systems that power our voice and multi-modal conversations around the globe. I also drive our telephony roadmap and its underlying infrastructure to ensure we can deliver a reliable, low-latency SIP stack that handles millions of calls a month.
+  - role: Forward Deployed AI Engineer L4
+    organisation: PolyAI
+    start: 2026-03-01
+    end: 2026-07-01
+    summary: |-
+      Seconded to the product engineering team to work on features for the Dialog Studio platform.
+      - Designed and built a self-serve telephony feature that lets clients handle telephony and call centre integration themselves, natively in the platform.
+      - Handled the infrastructure and cluster setup to stand up the new PLG cluster for the release of the self-serve platform.
+      - Led the introduction of improved alerting and monitoring for Dialog Studio, which surfaced performance issues whose fixes reduced service memory pressure by 50%.
+      - On the team that built the initial Wren feature, a dialog agent for designing, building and continuously optimising conversational agents on the platform.
+  - role: Forward Deployed AI Engineer L3
+    organisation: PolyAI
+    start: 2024-09-16
+    end: 2026-03-01
+    summary: |-
+      Responsibilities include:
+      - Developing AI-powered voice chatbots to optimise customers' call centre operations.
+      - Owning and managing telephony integrations for all EU projects, as well as the more complex integrations across the company.
+      - Designing and developing tooling to automate telephony provisioning, making telephony self-serve for clients and engineers across the organisation.
+      - Developing tooling to automate test rewriting, reducing the time to rewrite tests by around 50%.
+      - Designing a new CI/CD system to automate deployment of a client-facing web application, allowing outside stakeholders to deploy changes quickly.
+  - role: Casual Project Assistant (Software Engineer)
+    organisation: The University of Manchester (Imago Software)
+    start: 2023-08-01
+    end: 2023-10-01
+    summary: Worked on a Class 2 (Software) medical application that used ML to predict hyperglycaemia episodes, converting the ML codebase into containerised Flask microservices and automating their deployment to AWS ECS.
+  - role: Graduate Software Engineer (Intern) — Machine Learning and Data
+    organisation: THG
+    start: 2022-06-01
+    end: 2022-09-30
+    summary: Machine learning team intern. Built Kubeflow pipelines on GCP Vertex AI to automate data processing and model training, and prototyped a personalised recommendation system with NVIDIA Merlin.
+education:
+  - degree: MPhil Advanced Computer Science
+    institution: University of Cambridge
+    start: 2023-10-01
+    end: 2024-06-30
+    summary: |-
+      **Grade:** Distinction
+
+      **Modules taken:** Machine Learning and the Physical World, Principles of Machine Learning Systems, Machine Visual Perception, Theory of Deep Learning and Geometric Deep Learning.
+
+      **Thesis**: _HyperSheaf: a sheaf hypergraph library for heterogenenous data_ supervised by Professor Pietro Liò. **Grade:** 84%.
+    link:
+      label: Read Thesis
+      url: /uploads/MPhil_thesis.pdf
+  - degree: BSc(Hons) Computer Science
+    institution: University of Manchester
+    start: 2020-10-01
+    end: 2023-06-30
+    summary: |-
+      **Grade:** First class honours
+
+      **Relevant modules:** Data Science, Machine Learning, Natural Language Processing, Natural Language Understanding and Mathematical Topics in Machine Learning.
+
+      **Dissertation:** _Bias and variance for machine learning_ supervised by Professor Gavin Brown. **Grade:** 82%.
+    link:
+      label: Read Dissertation
+      url: /uploads/BSc_dissertation.pdf
