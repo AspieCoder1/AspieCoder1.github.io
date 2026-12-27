@@ -97,6 +97,10 @@ tests/
   site/                     checks on the built site
 ```
 
+## Licence
+
+The code is MIT-licensed. The content (my profile, papers, talks, images and PDFs) is not: see [LICENSE.md](LICENSE.md).
+
 ## Deployment
 
 Every push to `main` runs `.github/workflows/publish.yaml`, which builds the site and deploys `dist/` to GitHub Pages. Pull requests run the same build without deploying.
