@@ -7,7 +7,7 @@
 "is_owner": true
 "role": "Fullstack Software Engineer L4"
 "bio": |
-  I am a Fullstack Software Engineer at [PolyAI](https://poly.ai/), where I have worked since September 2024 building conversational AI systems for customer service. I joined PolyAI as a Forward Deployed AI Engineer before moving into my current fullstack role.
+  I am a Fullstack Software Engineer at [PolyAI](https://poly.ai/), where I have worked since September 2024 building conversational AI systems for customer service. I am on the Runtime team, building the real-time distributed systems behind our voice and multi-modal conversations, and I drive our telephony roadmap and SIP infrastructure. I joined PolyAI as a Forward Deployed AI Engineer before moving into my current role.
 
   Before PolyAI I completed an MPhil in Advanced Computer Science at the University of Cambridge as a member of [Peterhouse](https://www.pet.cam.ac.uk), graduating with a Distinction.
   My research explored sheaf-based graph neural networks for processing heterogeneous graph data and was supervised by [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/).
@@ -71,15 +71,35 @@
   - "role": "Fullstack Software Engineer L4"
     "org": "PolyAI"
     "start": "2026-07-01"
+    "summary": "Software engineer on the Runtime team building the real-time distributed systems that power our voice and multi-modal conversations around the globe. I also drive our telephony roadmap and its underlying infrastructure to ensure we can deliver a reliable, low-latency SIP stack that handles millions of calls a month."
   - "role": "Forward Deployed AI Engineer L4"
     "org": "PolyAI"
     "start": "2026-03-01"
     "end": "2026-07-01"
+    "summary": "Seconded to the product engineering team to work on features for the Dialog Studio platform.
+
+      - Designed and built a self-serve telephony feature that lets clients handle telephony and call centre integration themselves, natively in the platform.
+
+      - Handled the infrastructure and cluster setup to stand up the new PLG cluster for the release of the self-serve platform.
+
+      - Led the introduction of improved alerting and monitoring for Dialog Studio, which surfaced performance issues whose fixes reduced service memory pressure by 50%.
+
+      - On the team that built the initial Wren feature, a dialog agent for designing, building and continuously optimising conversational agents on the platform."
   - "role": "Forward Deployed AI Engineer L3"
     "org": "PolyAI"
     "start": "2024-09-16"
     "end": "2026-03-01"
-    "summary": "Member of the AI deployments team responsible for creating conversational AI systems for customer services."
+    "summary": "Responsibilities include:
+
+      - Developing AI-powered voice chatbots to optimise customers' call centre operations.
+
+      - Owning and managing telephony integrations for all EU projects, as well as the more complex integrations across the company.
+
+      - Designing and developing tooling to automate telephony provisioning, making telephony self-serve for clients and engineers across the organisation.
+
+      - Developing tooling to automate test rewriting, reducing the time to rewrite tests by around 50%.
+
+      - Designing a new CI/CD system to automate deployment of a client-facing web application, allowing outside stakeholders to deploy changes quickly."
   - "role": "Casual Project Assistant (Software Engineer)"
     "org": "The University of Manchester (Imago Software)"
     "start": "2023-08-01"
