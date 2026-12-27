@@ -15,17 +15,33 @@
 }
 
 @misc{wangTopoteinTopologicalDeep2025,
-  title = {Topotein: {{Topological Deep Learning}} for {{Protein Representation Learning}}},
-  shorttitle = {Topotein},
-  author = {Wang, Zhiyu and Jamasb, Arian and Hajij, Mustafa and Morehead, Alex and Braithwaite, Luke and Liò, Pietro},
-  date = {2025-09-04},
-  eprint = {2509.03885},
-  eprinttype = {arXiv},
+  title       = {Topotein: {{Topological Deep Learning}} for {{Protein Representation Learning}}},
+  shorttitle  = {Topotein},
+  author      = {Wang, Zhiyu and Jamasb, Arian and Hajij, Mustafa and Morehead, Alex and Braithwaite, Luke and Liò, Pietro},
+  date        = {2025-09-04},
+  eprint      = {2509.03885},
+  eprinttype  = {arXiv},
   eprintclass = {cs},
-  url = {http://arxiv.org/abs/2509.03885},
-  urldate = {2025-09-05},
-  abstract = {Protein representation learning (PRL) is crucial for understanding structure-function relationships, yet current sequence- and graph-based methods fail to capture the hierarchical organization inherent in protein structures. We introduce Topotein, a comprehensive framework that applies topological deep learning to PRL through the novel Protein Combinatorial Complex (PCC) and Topology-Complete Perceptron Network (TCPNet). Our PCC represents proteins at multiple hierarchical levels -- from residues to secondary structures to complete proteins -- while preserving geometric information at each level. TCPNet employs SE(3)-equivariant message passing across these hierarchical structures, enabling more effective capture of multi-scale structural patterns. Through extensive experiments on four PRL tasks, TCPNet consistently outperforms state-of-the-art geometric graph neural networks. Our approach demonstrates particular strength in tasks such as fold classification which require understanding of secondary structure arrangements, validating the importance of hierarchical topological features for protein analysis.},
-  pubstate = {prepublished},
-  keywords = {Computer Science - Machine Learning},
-  file = {/Users/luke/Zotero/storage/KSB49NF4/Wang et al. - 2025 - Topotein Topological Deep Learning for Protein Representation Learning.pdf;/Users/luke/Zotero/storage/R47LFJZ2/2509.html}
+  url         = {http://arxiv.org/abs/2509.03885},
+  urldate     = {2025-09-05},
+  abstract    = {Protein representation learning (PRL) is crucial for understanding structure-function relationships, yet current sequence- and graph-based methods fail to capture the hierarchical organization inherent in protein structures. We introduce Topotein, a comprehensive framework that applies topological deep learning to PRL through the novel Protein Combinatorial Complex (PCC) and Topology-Complete Perceptron Network (TCPNet). Our PCC represents proteins at multiple hierarchical levels -- from residues to secondary structures to complete proteins -- while preserving geometric information at each level. TCPNet employs SE(3)-equivariant message passing across these hierarchical structures, enabling more effective capture of multi-scale structural patterns. Through extensive experiments on four PRL tasks, TCPNet consistently outperforms state-of-the-art geometric graph neural networks. Our approach demonstrates particular strength in tasks such as fold classification which require understanding of secondary structure arrangements, validating the importance of hierarchical topological features for protein analysis.},
+  pubstate    = {prepublished},
+  keywords    = {Computer Science - Machine Learning},
+  file        = {/Users/luke/Zotero/storage/KSB49NF4/Wang et al. - 2025 - Topotein Topological Deep Learning for Protein Representation Learning.pdf;/Users/luke/Zotero/storage/R47LFJZ2/2509.html}
+}
+
+@inproceedings{pmlr-v359-braithwaite26a,
+  title     = {Heterogeneous Sheaf Neural Networks},
+  author    = {Braithwaite, Luke and Borgi, Alessio and Onorato, Gabriele and Tarantelli, Kristjan and Restuccia, Francesco and Silvestri, Fabrizio and Li{\`o}, Pietro},
+  booktitle = {Proceedings of the 5th NeurIPS Workshop on Symmetry and Geometry in Neural Representations},
+  pages     = {376--435},
+  year      = {2026},
+  editor    = {Cornelis, Louisa and Acosta, Francisco and Pouplin, Alison and Dinç, Fatih and Klindt, David and Miolane, Nina},
+  volume    = {359},
+  series    = {Proceedings of Machine Learning Research},
+  month     = {11 Dec},
+  publisher = {PMLR},
+  pdf       = {https://raw.githubusercontent.com/mlresearch/v359/main/assets/braithwaite26a/braithwaite26a.pdf},
+  url       = {https://proceedings.mlr.press/v359/braithwaite26a.html},
+  abstract  = {Heterogeneous graphs, whose nodes and edges can belong to different types and feature spaces, arise in many real-world domains, including biology, recommendation, social networks, and computer systems. Existing heterogeneous graph neural networks typically handle this heterogeneity at the architectural level through relation-specific modules, meta-path machinery or type-aware attention, which often leads to increasingly specialised, parameter-heavy designs. In this work, we propose HetSheaf, a framework for learning heterogeneous graphs through cellular sheaves. Instead of encoding heterogeneity solely in the architecture, HetSheaf represents it directly in the underlying data structure by assigning type-aware local feature spaces and learning restriction maps conditioned on node features, node types, and edge types. To support graph-level prediction, we further introduce SheafPool, a universal stalk-space readout that aggregates node representations while being invariant to local changes of basis, thereby making graph classification with sheaf networks well-defined and achieving an F1 Score up to 42 percentage points higher than mean pooling. Across a diverse suite of benchmarks (node classification, link prediction and graph classification), HetSheaf consistently achieves up to 2 percentage points higher performance (up to 94.93% Macro F1 Score on node classification and up to 99.64% on link prediction) on the Heterogeneous Graph Benchmark (HGB) framework against homogeneous (GCN, GAT, GIN, GraphSAGE), heterogeneous (R-GCN, HAN, HGT) and type-agnostic sheaf baselines, while reducing the number of parameters by up to 10$\times$.}
 }
