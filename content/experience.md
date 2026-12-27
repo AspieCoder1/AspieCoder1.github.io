@@ -6,13 +6,13 @@ type: landing
 design:
   spacing: '5rem'
 
-# Note: `username` refers to the user's folder name in `content/authors/`
+# Note: `username` refers to a file name in `data/authors/`
 
 # Page sections
 sections:
   - block: resume-experience
     content:
-      username: admin
+      username: me
     design:
       # Hugo date format
       date_format: 'January 2006'
@@ -21,15 +21,15 @@ sections:
   # - block: resume-skills
   #   content:
   #     title: Skills & Hobbies
-  #     username: admin
+  #     username: me
   #   design:
   #     show_skill_percentage: false
   # - block: resume-awards
   #   content:
   #     title: Awards
-  #     username: admin
+  #     username: me
   # - block: resume-languages
   #   content:
   #     title: Languages
-  #     username: admin
+  #     username: me
 ---
