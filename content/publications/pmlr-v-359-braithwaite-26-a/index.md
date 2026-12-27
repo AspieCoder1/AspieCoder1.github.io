@@ -9,6 +9,7 @@ authors:
 - Fabrizio Silvestri
 - Pietro Liò
 date: '2026-12-11'
+featured: true
 publishDate: '2026-12-27T12:50:26.015107Z'
 publication_types:
 - paper-conference
@@ -38,6 +39,11 @@ abstract: Heterogeneous graphs, whose nodes and edges can belong to different ty
   on the Heterogeneous Graph Benchmark (HGB) framework against homogeneous (GCN, GAT,
   GIN, GraphSAGE), heterogeneous (R-GCN, HAN, HGT) and type-agnostic sheaf baselines,
   while reducing the number of parameters by up to 10$\times$.
+tags:
+- Computer Science
+- Machine Learning
+- Deep Learning
+- GNNs
 links:
 - type: pdf
   url: https://raw.githubusercontent.com/mlresearch/v359/main/assets/braithwaite26a/braithwaite26a.pdf
