@@ -26,6 +26,14 @@ npm run preview   # serve dist/
 
 `bio` and experience/education `summary` fields are Markdown.
 
+The YAML files are checked against [Zod](https://zod.dev) schemas in `src/lib/schema.ts` when the site builds. A misspelled field, a date not written `YYYY-MM-DD` (or `YYYY-MM-DDTHH:MM` for talks), a link that isn't `https://`, `mailto:` or a site path, or an end date before its start stops the build with a message naming the file and field:
+
+```
+Invalid src/data/profile.yaml:
+✖ must be a date written YYYY-MM-DD
+  → at experience[2].start
+```
+
 ## Adding a paper
 
 Add its BibTeX entry to `src/data/publications.bib`. To feature it on the homepage or give it a figure, add its citation key to `src/data/papers.yaml` and put the image in `src/assets/papers/`.
@@ -50,8 +58,9 @@ npm run test:watch  # re-runs unit tests as you edit
 ```
 
 - `tests/unit/bibtex.test.ts`: the BibTeX parser, LaTeX clean-up, author names, dates and Cite output.
-- `tests/unit/data.test.ts`: content in `src/data/`, including:
-  - valid, newest-first dates
+- `tests/unit/schema.test.ts`: the real content files pass the Zod schemas, and the schemas reject misspelled fields, bad dates and links, and end dates before starts.
+- `tests/unit/data.test.ts`: checks across files in `src/data/`:
+  - newest-first order
   - `papers.yaml` keys that exist in the BibTeX
   - images and linked PDFs that exist
   - my name spelled the same on every paper
@@ -75,7 +84,8 @@ src/
   pages/experience.astro    experience and education timeline
   layouts/Base.astro        <head>, header, footer, dark mode
   components/               Header (with mobile menu), PaperItem, TalkItem, LinkPills, Section
-  lib/data.ts               loads the data files, date formatting
+  lib/data.ts               loads and validates the data files, date formatting
+  lib/schema.ts             Zod schemas for the data files
   lib/bibtex.ts             BibTeX parser
   styles/global.css         Tailwind setup
 tests/

@@ -2,38 +2,26 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import YAML from 'yaml';
+import type { z } from 'zod';
 import { latexToText, parseAuthors, parseBibtex, parseDate, toCitation } from './bibtex';
+import * as schema from './schema';
+import { validate, type Link, type Profile, type Talk } from './schema';
 
-// Astro runs from the project root (this folder), so data paths are relative to it.
+// Astro runs from the project root, so data paths are relative to it.
 const dataFile = (name: string) => path.join(process.cwd(), 'src', 'data', name);
-const readYaml = <T>(name: string): T => YAML.parse(fs.readFileSync(dataFile(name), 'utf8'));
 
-export interface Link { label: string; url: string }
-
-export interface Profile {
-  name: string;
-  role: string;
-  organisation: Link & { name: string };
-  location?: string;
-  description: string;
-  bio: string;
-  links: Link[];
-  interests: string[];
-  experience: { role: string; organisation: string; start: string; end?: string; summary?: string }[];
-  education: { degree: string; institution: string; start: string; end?: string; summary?: string; link?: Link }[];
+/** Read a YAML file from src/data/ and check it against its schema. */
+function load<S extends z.ZodType>(schema: S, name: string): z.infer<S> {
+  let value: unknown;
+  try {
+    value = YAML.parse(fs.readFileSync(dataFile(name), 'utf8'));
+  } catch (error) {
+    throw new Error(`Could not read src/data/${name}: ${(error as Error).message}`);
+  }
+  return validate(schema, value, name);
 }
 
-export interface Talk {
-  title: string;
-  event: string;
-  location?: string;
-  start: string;
-  end?: string;
-  image?: string;
-  summary?: string;
-  abstract?: string;
-  links?: Link[];
-}
+export type { Link, Profile, Talk };
 
 export interface Paper {
   key: string;
@@ -48,10 +36,11 @@ export interface Paper {
   image?: string;
 }
 
-export const profile = readYaml<Profile>('profile.yaml');
-export const talks = readYaml<Talk[]>('talks.yaml');
+export const profile: Profile = load(schema.profile, 'profile.yaml');
+export const talks: Talk[] = load(schema.talks, 'talks.yaml');
 
-const paperSettings = readYaml<Record<string, { featured?: boolean; image?: string; code?: string }>>('papers.yaml') ?? {};
+// An empty papers.yaml parses as null: treat it as no settings.
+const paperSettings = load(schema.paperSettings.nullable(), 'papers.yaml') ?? {};
 
 function venueOf(f: Record<string, string>): string {
   const venue = f.booktitle ?? f.journal ?? f.journaltitle ?? f.howpublished;
