@@ -1,7 +1,8 @@
 name: Deploy website to GitHub Pages
 
 env:
-  WC_HUGO_VERSION: '0.126.3'
+  WC_HUGO_VERSION: '0.152.2'
+  NODE_VERSION: '22'
 
 on:
   # Trigger the workflow every time you push to the `main` branch
@@ -31,6 +32,13 @@ jobs:
         with:
           # Fetch history for Hugo's .GitInfo and .Lastmod
           fetch-depth: 0
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
@@ -52,7 +60,7 @@ jobs:
           echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
       - name: Generate Pagefind search index
-        run: npx pagefind --site "public"
+        run: npm run pagefind
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
