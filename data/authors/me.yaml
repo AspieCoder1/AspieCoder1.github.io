@@ -5,13 +5,15 @@
   "given": "Luke"
   "family": "Braithwaite"
 "is_owner": true
-"role": "Software Engineer III, AI Deployments"
+"role": "Fullstack Software Engineer L4"
 "bio": |
-  I am an MPhil Advanced Computer Science student at the University of Cambridge, Department of Computer Science and Technology as a member of [Peterhouse](https://www.pet.cam.ac.uk).
-  My research focused on exploring sheaf-based graph neural networks for processing heterogeneous graph data and is supervised by [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/).
+  I am a Fullstack Software Engineer at [PolyAI](https://poly.ai/), where I have worked since September 2024 building conversational AI systems for customer service. I joined PolyAI as a Forward Deployed AI Engineer before moving into my current fullstack role.
 
-  Before this I completed my undergrad in computer science at the [University of Manchester](https://www.manchester.ac.uk/) where I graduated with first-class honours.
-  My dissertation was supervised by [Professor Gavin Brown](https://profgavinbrown.github.io/) and explored how the bias-variance tradeoff can be used to describe the performance on machine learning models.
+  Before PolyAI I completed an MPhil in Advanced Computer Science at the University of Cambridge as a member of [Peterhouse](https://www.pet.cam.ac.uk), graduating with a Distinction.
+  My research explored sheaf-based graph neural networks for processing heterogeneous graph data and was supervised by [Professor Pietro Liò](https://www.cl.cam.ac.uk/~pl219/).
+
+  Before that I completed my undergrad in computer science at the [University of Manchester](https://www.manchester.ac.uk/) where I graduated with first-class honours.
+  My dissertation was supervised by [Professor Gavin Brown](https://profgavinbrown.github.io/) and explored how the bias-variance tradeoff can be used to describe the performance of machine learning models.
 "affiliations":
   - "name": "PolyAI"
     "url": "https://poly.ai/"
@@ -40,7 +42,7 @@
   - "institution": "University of Cambridge"
     "degree": "MPhil Advanced Computer Science"
     "start": "2023-10-01"
-    "end": "2024-07-01"
+    "end": "2024-06-30"
     "summary": "**Grade:** Distinction
 
 
@@ -66,9 +68,17 @@
       "url": "/uploads/BSc_dissertation.pdf"
       "text": "Read Dissertation"
 "experience":
-  - "role": "Software Engineer III, AI Deployments"
+  - "role": "Fullstack Software Engineer L4"
+    "org": "PolyAI"
+    "start": "2026-07-01"
+  - "role": "Forward Deployed AI Engineer L4"
+    "org": "PolyAI"
+    "start": "2026-03-01"
+    "end": "2026-07-01"
+  - "role": "Forward Deployed AI Engineer L3"
     "org": "PolyAI"
     "start": "2024-09-16"
+    "end": "2026-03-01"
     "summary": "Member of the AI deployments team responsible for creating conversational AI systems for customer services."
   - "role": "Casual Project Assistant (Software Engineer)"
     "org": "The University of Manchester (Imago Software)"
@@ -82,20 +92,36 @@
 
       - Converting existing ML codebase to Flask microservices with a REST API.
 
+      - Containerising existing services with Docker for AWS deployment.
+
       - Documenting design and security decisions to comply with regulatory requirements."
-  - "role": "Graduate Software Engineer (Intern) — Data and Machine Learning"
+  - "role": "Graduate Software Engineer (Intern) — Machine Learning and Data"
     "org": "THG"
-    "start": "2022-08-01"
-    "end": "2022-10-01"
+    "start": "2022-06-01"
+    "end": "2022-09-30"
     "summary": "Responsibilities include:
 
       - Deploying and developing Kubeflow pipelines on GCP’s VertexAI for production models and experiments.
 
-      - Exploring transformers for product recommendation tasks across e-commerce divisions.
+      - Developing a personalised recommendation system with the NVIDIA Merlin deep learning framework to assess replacing the existing recommendation system.
 
       - Developing a probabilistic simulation of server demand for the cloud services division.
 
       - Presenting simulation results back to cloud team to optimise stock-on-hand."
+  - "role": "Software Engineer"
+    "org": "Imago, the student software company"
+    "start": "2022-01-01"
+    "end": "2022-06-30"
+    "summary": "Laid the foundations for open sourcing a research application for automating data cleaning produced by the Department of Computer Science.
+
+      - Documented a large legacy Java codebase from scratch.
+
+      - Designed how the application could be rearchitected into a component pipeline with support for data streams, and refactored the code to Kotlin."
+  - "role": "Freelance Software Engineer"
+    "org": "Manchester Economic Forecasting Ltd"
+    "start": "2021-06-01"
+    "end": "2022-02-28"
+    "summary": "Sole developer on a full-stack, data-driven React.js application that lets economics students explore economic and climate data. Set up service workers and caching to cut initial load time by 40%."
 "skills":
   - "items":
       - "label": "Python"
