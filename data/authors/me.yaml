@@ -104,44 +104,12 @@
     "org": "The University of Manchester (Imago Software)"
     "start": "2023-08-01"
     "end": "2023-10-01"
-    "summary": "Responsibilities include:
-
-      - Developing a Class 2 (Software) medical application that used ML to predict hyperglycemia episodes.
-
-      - Automating microservice deployment to AWS using Elastic Container Services to reduce deployment time.
-
-      - Converting existing ML codebase to Flask microservices with a REST API.
-
-      - Containerising existing services with Docker for AWS deployment.
-
-      - Documenting design and security decisions to comply with regulatory requirements."
+    "summary": "Worked on a Class 2 (Software) medical application that used ML to predict hyperglycaemia episodes, converting the ML codebase into containerised Flask microservices and automating their deployment to AWS ECS."
   - "role": "Graduate Software Engineer (Intern) — Machine Learning and Data"
     "org": "THG"
     "start": "2022-06-01"
     "end": "2022-09-30"
-    "summary": "Responsibilities include:
-
-      - Deploying and developing Kubeflow pipelines on GCP’s VertexAI for production models and experiments.
-
-      - Developing a personalised recommendation system with the NVIDIA Merlin deep learning framework to assess replacing the existing recommendation system.
-
-      - Developing a probabilistic simulation of server demand for the cloud services division.
-
-      - Presenting simulation results back to cloud team to optimise stock-on-hand."
-  - "role": "Software Engineer"
-    "org": "Imago, the student software company"
-    "start": "2022-01-01"
-    "end": "2022-06-30"
-    "summary": "Laid the foundations for open sourcing a research application for automating data cleaning produced by the Department of Computer Science.
-
-      - Documented a large legacy Java codebase from scratch.
-
-      - Designed how the application could be rearchitected into a component pipeline with support for data streams, and refactored the code to Kotlin."
-  - "role": "Freelance Software Engineer"
-    "org": "Manchester Economic Forecasting Ltd"
-    "start": "2021-06-01"
-    "end": "2022-02-28"
-    "summary": "Sole developer on a full-stack, data-driven React.js application that lets economics students explore economic and climate data. Set up service workers and caching to cut initial load time by 40%."
+    "summary": "Machine learning team intern. Built Kubeflow pipelines on GCP Vertex AI to automate data processing and model training, and prototyped a personalised recommendation system with NVIDIA Merlin."
 "skills":
   - "items":
       - "label": "Python"
