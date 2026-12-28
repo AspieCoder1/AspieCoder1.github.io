@@ -7,7 +7,7 @@ import Section from '../components/Section.astro';
 import TalkItem from '../components/TalkItem.astro';
 import avatar from '../assets/avatar.webp';
 import { papers, profile, talks } from '../lib/content';
-import { md, monthYear } from '../lib/format';
+import { dateRange, md } from '../lib/format';
 
 const featured = papers.find((p) => p.featured);
 const featuredImage = featured?.image;
@@ -41,7 +41,7 @@ const featuredImage = featured?.image;
           {profile.education.map((e) => (
             <li>
               <p class="font-medium text-gray-900 dark:text-white">{e.degree}</p>
-              <p class="text-sm">{e.institution} · {monthYear(e.start)} – {e.end ? monthYear(e.end) : 'Present'}</p>
+              <p class="text-sm">{e.institution} · {dateRange(e.start, e.end)}</p>
             </li>
           ))}
         </ul>

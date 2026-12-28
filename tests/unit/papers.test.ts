@@ -72,6 +72,18 @@ describe('dates', () => {
     expect(() => misc(`month = {${month}}`)).toThrow(/publications\.bib: key month ".*" is not a month/);
   });
 
+  it.each([
+    'date = {2025-13-45}',
+    'date = {2025-02-30}',
+    'year = 2026, month = feb, day = 31',
+  ])('rejects a date that does not exist: %s', (fields) => {
+    expect(() => paper(`@misc{key, ${fields}}`)).toThrow(/publications\.bib: key has a date that does not exist/);
+  });
+
+  it('rejects an unreadable date, even when there is a year', () => {
+    expect(() => paper('@misc{key, date = {Sept 2025}, year = 2024}')).toThrow(/key date "Sept 2025" must be written YYYY/);
+  });
+
   it('requires a date', () => {
     expect(() => paper('@misc{undated, title = {T}, url = {https://x.org}}')).toThrow(/undated needs a date or year/);
   });
@@ -98,6 +110,10 @@ describe('venue and links', () => {
     const p = paper('@article{k, year = 2026, url = {https://example.org/paper}, doi = {10.1000/x}, pdf = {https://example.org/p.pdf}}', { k: { code: 'https://github.com/x/y' } });
     expect(p.links.map((l) => l.label)).toEqual(['PDF', 'DOI', 'Paper', 'Code']);
     expect(p.links.find((l) => l.label === 'DOI')!.url).toBe('https://doi.org/10.1000/x');
+  });
+
+  it.each(['10.1000/x', 'https://doi.org/10.1000/x', 'http://dx.doi.org/10.1000/x', 'doi:10.1000/x'])('links the DOI written as %s', (doi) => {
+    expect(paper(`@misc{k, year = 2026, doi = {${doi}}}`).links).toEqual([{ label: 'DOI', url: 'https://doi.org/10.1000/x' }]);
   });
 
   it('applies papers.yaml settings', () => {
@@ -142,6 +158,10 @@ describe('errors', () => {
 
   it('allows % in URLs', () => {
     expect(paper('@misc{k, year = 2026, url = {https://example.org/a%20b}}').links[0].url).toBe('https://example.org/a%20b');
+  });
+
+  it('rejects a citation key used twice', () => {
+    expect(() => papersFromBibtex('@misc{same, year = 2025}\n@misc{same, year = 2026}')).toThrow(/same is used as the citation key of more than one entry/);
   });
 
   it('rejects papers.yaml keys that are not in the BibTeX', () => {

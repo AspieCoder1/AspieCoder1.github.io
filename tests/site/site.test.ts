@@ -43,6 +43,18 @@ describe.each(Object.keys(pages))('%s', (url) => {
     expect(image && fs.existsSync(path.join(dist, image)), `missing share image ${image}`).toBe(true);
   });
 
+  it('starts with a link that skips to the content', () => {
+    const page = html[url];
+    expect(page.match(/<a\b[^>]*>/)?.[0]).toContain('href="#main"');
+    expect(page).toContain('<main id="main"');
+  });
+
+  it('marks only the current page in the menus', () => {
+    const current = [...html[url].matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)].map((m) => m[0]);
+    expect(current).toHaveLength(url === '/' ? 0 : 2); // the wide and small-screen menus
+    for (const a of current) expect(a).toContain(`href="${url}"`);
+  });
+
   it('has exactly one main heading', () => {
     expect(html[url].match(/<h1\b/g)).toHaveLength(1);
   });

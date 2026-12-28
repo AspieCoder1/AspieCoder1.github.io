@@ -38,13 +38,15 @@ function papersLoader(): Loader {
         // An empty papers.yaml parses as null: treat it as no settings.
         const settings = schema.validate(schema.paperSettings.nullable(), YAML.parse(read(settingsFile)), 'papers.yaml') ?? {};
         const papers = papersFromBibtex(read(bibFile), settings);
-        store.clear();
-        for (const paper of papers) {
-          // As Astro's file() loader does: the absolute path lets image() resolve paths
-          // relative to papers.yaml, and the stored path ties the entry to that file.
+        // As Astro's file() loader does: the absolute path lets image() resolve paths
+        // relative to papers.yaml, and the stored path ties the entry to that file.
+        const entries = await Promise.all(papers.map(async (paper) => {
           const data = await parseData({ id: paper.key, data: { ...paper }, filePath: path.join(root, settingsFile) });
-          store.set({ id: paper.key, data, digest: generateDigest(data), filePath: settingsFile });
-        }
+          return { id: paper.key, data, digest: generateDigest(data), filePath: settingsFile };
+        }));
+        // Replace the papers only once all are valid, so a mistake in dev leaves the last good ones.
+        store.clear();
+        for (const entry of entries) store.set(entry);
       };
       await sync();
       const watched = [bibFile, settingsFile].map((f) => path.join(root, f));

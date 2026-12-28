@@ -97,7 +97,6 @@ export const paper = <I extends z.ZodType>(image: () => I) =>
   });
 
 export type Link = z.infer<typeof link>;
-export type Profile = z.infer<typeof profile>;
 export type PaperSettings = z.infer<typeof paperSettings>;
 
 /** Parse `value` with `schema`, or throw an error that names the file and each bad field. */

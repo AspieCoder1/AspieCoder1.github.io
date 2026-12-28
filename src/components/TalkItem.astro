@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Disclosure from './Disclosure.astro';
+import ItemHeading from './ItemHeading.astro';
 import LinkPills from './LinkPills.astro';
 import type { Talk } from '../lib/content';
 import { fullDate, time } from '../lib/format';
@@ -13,7 +14,7 @@ const { talk } = Astro.props;
     <Image src={talk.image} alt="" widths={[384, 768]} sizes="(min-width: 640px) 12rem, 100vw" class="aspect-[16/10] w-full rounded-lg object-cover" />
   ) : <div class="hidden sm:block" />}
   <div>
-    <h3 class="font-serif text-lg font-semibold leading-snug text-gray-900 dark:text-white">{talk.title}</h3>
+    <ItemHeading>{talk.title}</ItemHeading>
     <p class="mt-1 text-sm">
       {talk.event}{talk.location && <> · {talk.location}</>}
     </p>

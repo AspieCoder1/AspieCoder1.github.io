@@ -43,25 +43,39 @@ export const nameOf = (n: Name) =>
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
+/** A UTC date, or an error for one that does not exist, such as 31 February. */
+function realDate(year: number, month: number, day: number): Date {
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+    throw new Error(`has a date that does not exist (year ${year}, month ${month}, day ${day})`);
+  }
+  return date;
+}
+
+/** Month number from a number or an English name; a missing month counts as January. */
+function monthNumber(text: string): number {
+  if (!text) return 1;
+  const month = /^\d+$/.test(text) ? Number(text) : MONTHS.indexOf(text.slice(0, 3)) + 1;
+  if (month < 1 || month > 12) throw new Error(`month "${text}" is not a month`);
+  return month;
+}
+
 /**
- * biblatex `date`, else `year` + `month` (a number, a name, or PMLR's "11 Dec" or "06--11 Aug")
- * + `day`. Throws if the month is not one, rather than guessing January.
+ * biblatex `date` (the start, if a range), else `year` + `month` + `day`. The month can be a
+ * number, a name, or PMLR's "11 Dec" or "06--11 Aug". Throws on anything it cannot read.
  */
-export function parseDate(f: Record<string, unknown>): Date | undefined {
-  const date = typeof f.date === 'string' ? f.date.split('/')[0] : undefined;
-  if (date && /^\d{4}(-\d{2}){0,2}$/.test(date)) {
-    const [y, m = 1, d = 1] = date.split('-').map(Number);
-    return new Date(Date.UTC(y, m - 1, d));
+export function parseDate(f: Record<string, unknown>): Date {
+  if (f.date) {
+    const start = String(f.date).split('/')[0];
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(start)) throw new Error(`date "${f.date}" must be written YYYY, YYYY-MM or YYYY-MM-DD`);
+    const [year, month = 1, day = 1] = start.split('-').map(Number);
+    return realDate(year, month, day);
   }
   const year = Number(f.year);
-  if (!year) return undefined;
+  if (!year) throw new Error('needs a date or year');
   const monthField = String(f.month ?? '').trim().toLowerCase();
-  const dayInMonth = monthField.match(/^(\d{1,2})(?:\s*[-–]+\s*\d{1,2})?\s+([a-z]+)/);
-  const monthText = dayInMonth ? dayInMonth[2] : monthField;
-  const month = /^\d+$/.test(monthText) ? Number(monthText) - 1 : monthText ? MONTHS.indexOf(monthText.slice(0, 3)) : 0;
-  if (month < 0 || month > 11) throw new Error(`month "${f.month}" is not a month`);
-  const day = Number(f.day) || Number(dayInMonth?.[1]) || 1;
-  return new Date(Date.UTC(year, month, day));
+  const [, dayInMonth, monthName] = monthField.match(/^(\d{1,2})(?:\s*[-–]+\s*\d{1,2})?\s+([a-z]+)/) ?? [];
+  return realDate(year, monthNumber(monthName ?? monthField), Number(f.day) || Number(dayInMonth) || 1);
 }
 
 const isArxiv = (f: Entry['fields']) => (f.eprinttype ?? f.archiveprefix ?? '').toLowerCase() === 'arxiv';
@@ -78,7 +92,8 @@ function linksOf(f: Entry['fields'], code?: string): Link[] {
   const links: Link[] = [];
   if (f.pdf) links.push({ label: 'PDF', url: https(f.pdf) });
   if (isArxiv(f) && f.eprint) links.push({ label: 'arXiv', url: `https://arxiv.org/abs/${f.eprint}` });
-  if (f.doi) links.push({ label: 'DOI', url: `https://doi.org/${f.doi}` });
+  // Some exports give the DOI as a full link.
+  if (f.doi) links.push({ label: 'DOI', url: `https://doi.org/${f.doi.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, '')}` });
   if (f.url && !links.some((l) => l.url === https(f.url))) links.push({ label: 'Paper', url: https(f.url) });
   if (code) links.push({ label: 'Code', url: code });
   return links;
@@ -104,6 +119,30 @@ export function toCitation(entry: VerbatimEntry): string {
   return `@${entry.type}{${entry.key},\n${lines.join(',\n')}\n}`;
 }
 
+/** One paper, from its parsed and verbatim entries. Errors are completed with the file and key by the caller. */
+function toPaper(entry: Entry, raw: VerbatimEntry, settings: PaperSettings[string] = {}): PaperData {
+  // In BibTeX a bare % starts a comment, so "94.93% accuracy" silently loses the rest of
+  // the line. PMLR exports contain these: make it an error rather than a cut-off abstract.
+  for (const [field, value] of Object.entries(raw.fields)) {
+    if (entry.mode[field] !== 'verbatim' && /(^|[^\\])%/.test(value)) {
+      throw new Error(`${field} has a bare "%", which BibTeX reads as a comment. Write it as \\%.`);
+    }
+  }
+  const f = entry.fields;
+  return {
+    key: entry.key,
+    title: plain(f.title ?? entry.key),
+    authors: (f.author ?? []).map(nameOf),
+    venue: venueOf(f),
+    date: parseDate(f),
+    abstract: f.abstract ? plain(f.abstract) : undefined,
+    links: linksOf(f, settings.code),
+    citation: toCitation(raw),
+    featured: settings.featured ?? false,
+    image: settings.image,
+  };
+}
+
 /** Parse BibTeX source and combine it with papers.yaml settings. Throws on any problem. */
 export function papersFromBibtex(source: string, settings: PaperSettings = {}): PaperData[] {
   // `english: []` keeps titles in the case they are written, instead of sentence-casing them.
@@ -117,37 +156,16 @@ export function papersFromBibtex(source: string, settings: PaperSettings = {}): 
     if (!verbatim.has(key)) throw new Error(`papers.yaml: "${key}" is not a citation key in publications.bib`);
   }
 
+  const seen = new Set<string>();
   return library.entries
-    .map((entry): PaperData => {
-      const f = entry.fields;
-      const raw = verbatim.get(entry.key)!;
-      // In BibTeX a bare % starts a comment, so "94.93% accuracy" silently loses the rest of
-      // the line. PMLR exports contain these: make it an error rather than a cut-off abstract.
-      for (const [field, value] of Object.entries(raw.fields)) {
-        if (entry.mode[field] !== 'verbatim' && /(^|[^\\])%/.test(value)) {
-          throw new Error(`publications.bib: ${entry.key} ${field} has a bare "%", which BibTeX reads as a comment. Write it as \\%.`);
-        }
-      }
-      let date: Date | undefined;
+    .map((entry) => {
       try {
-        date = parseDate(f);
-      } catch (e) {
-        throw new Error(`publications.bib: ${entry.key} ${(e as Error).message}`);
+        if (seen.has(entry.key)) throw new Error('is used as the citation key of more than one entry');
+        seen.add(entry.key);
+        return toPaper(entry, verbatim.get(entry.key)!, settings[entry.key]);
+      } catch (cause) {
+        throw new Error(`publications.bib: ${entry.key} ${(cause as Error).message}`, { cause });
       }
-      if (!date) throw new Error(`publications.bib: ${entry.key} needs a date or year`);
-      const s = settings[entry.key] ?? {};
-      return {
-        key: entry.key,
-        title: plain(f.title ?? entry.key),
-        authors: (f.author ?? []).map(nameOf),
-        venue: venueOf(f),
-        date,
-        abstract: f.abstract ? plain(f.abstract) : undefined,
-        links: linksOf(f, s.code),
-        citation: toCitation(raw),
-        featured: s.featured ?? false,
-        image: s.image,
-      };
     })
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 }

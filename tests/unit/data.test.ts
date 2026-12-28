@@ -50,11 +50,6 @@ describe('publications.bib and papers.yaml', () => {
     }
   });
 
-  it('has unique citation keys', () => {
-    const keys = papers.map((p) => p.key);
-    expect(new Set(keys).size).toBe(keys.length);
-  });
-
   it('lists the site owner, spelled as in profile.yaml, on every paper', () => {
     for (const p of papers) expect(p.authors, p.key).toContain(profile.name);
   });
