@@ -84,7 +84,9 @@ In `src/data/profile.yaml`:
 2. Add the new job above it, without an `end`.
 3. Update `role` and `organisation` at the top of the file, and `description` and `bio` if they mention the old job.
 
-To change the photo, replace `src/assets/avatar.png` (800×800) and `public/favicon.png` (64×64).
+To change the picture, replace `src/assets/avatar.webp` (square, at least 320×320) and `public/apple-touch-icon.png` (180×180, no transparency), which phones use for home screen shortcuts.
+
+The browser tab icon is the "LB" monogram in `public/favicon.svg`. `public/favicon.png` (64×64) is the same icon for browsers without SVG icon support, so update both together.
 
 ## Tests
 
