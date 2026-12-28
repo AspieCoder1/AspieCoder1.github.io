@@ -37,7 +37,8 @@ The files are loaded as Astro [content collections](https://docs.astro.build/en/
 - experience or education not listed newest first
 - a link that isn't `https://`, `mailto:` or a site path
 - an image file that doesn't exist
-- a BibTeX `month` that isn't a month
+- a BibTeX date that can't be read or doesn't exist, such as 31 February
+- a citation key used twice
 
 ## Adding a paper
 
@@ -50,7 +51,7 @@ The BibTeX is read by [`@retorquere/bibtex-parser`](https://github.com/retorquer
 - **Date**: biblatex `date`, or `year` + `month`, used to sort newest first
 - **Links**: `pdf`, arXiv `eprint`, `doi` and `url`
 - **Abstract**
-- **Cite**: the entry's original BibTeX in the usual field order, without `file`, `abstract`, `urldate` and `keywords`, so local Zotero paths never reach the site
+- **Cite**: the entry's original BibTeX in the usual field order, without `file`, `abstract`, `urldate`, `keywords`, `note`, `annote` and `pubstate`, so local Zotero paths never reach the site
 
 Delete the `file` field from Zotero exports before committing: this repository is public, and a test rejects it.
 
@@ -130,7 +131,7 @@ src/
   pages/experience.astro    experience and education timeline
   pages/404.astro           shown for missing pages
   layouts/Base.astro        <head>, link previews, header, footer, dark mode
-  components/               Header (with mobile menu), PaperItem, TalkItem, LinkPills, Section,
+  components/               Header (with mobile menu), PaperItem, TalkItem, LinkPills, Section, ItemHeading,
                             Timeline, TimelineItem, Disclosure (expandable abstract/cite)
   content.config.ts         content collections: profile, talks, papers
   lib/content.ts            the collections' data, for pages
