@@ -36,6 +36,13 @@ describe.each(Object.keys(pages))('%s', (url) => {
     expect(page).toContain(`<link rel="canonical" href="https://aspiecoder1.github.io${url}"`);
   });
 
+  it('has a link preview with an image that exists', () => {
+    const page = html[url];
+    expect(page).toContain(`<meta property="og:url" content="https://aspiecoder1.github.io${url}"`);
+    const image = page.match(/<meta property="og:image" content="https:\/\/aspiecoder1\.github\.io([^"]+)"/)?.[1];
+    expect(image && fs.existsSync(path.join(dist, image)), `missing share image ${image}`).toBe(true);
+  });
+
   it('has exactly one main heading', () => {
     expect(html[url].match(/<h1\b/g)).toHaveLength(1);
   });
@@ -71,6 +78,22 @@ describe.each(Object.keys(pages))('%s', (url) => {
 
   it('publishes no local file paths', () => {
     expect(html[url]).not.toMatch(/\/Users\/|Zotero|file = \{/);
+  });
+});
+
+describe('site files', () => {
+  it('has a sitemap of every page, linked from robots.txt', () => {
+    expect(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8')).toContain('https://aspiecoder1.github.io/sitemap-index.xml');
+    const sitemap = fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8');
+    const urls = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+    expect(urls.sort()).toEqual(Object.keys(pages).map((url) => `https://aspiecoder1.github.io${url}`).sort());
+  });
+
+  it('has a 404 page that links home and stays out of search results', () => {
+    const page = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
+    expect(page).toContain('<meta name="robots" content="noindex"');
+    expect(text(page)).toContain('Page not found');
+    expect(page).toContain('<a href="/"');
   });
 });
 

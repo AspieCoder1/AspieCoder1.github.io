@@ -56,6 +56,8 @@ describe('dates', () => {
     [{ year: '2026', month: '12' }, '2026-12-01'],
     [{ year: '2026', month: '11 Dec' }, '2026-12-11'],
     [{ year: '2026', month: '12', day: '11' }, '2026-12-11'],
+    [{ year: '2026', month: '06--11 Aug' }, '2026-08-06'],
+    [{ year: '2026', month: '28 Nov--09 Dec' }, '2026-11-28'],
     [{ year: '2023' }, '2023-01-01'],
   ])('%j -> %s', (fields, expected) => {
     expect(iso(parseDate(fields))).toBe(expected);
@@ -64,6 +66,10 @@ describe('dates', () => {
   it('reads month macros and PMLR day-and-month fields from BibTeX', () => {
     expect(iso(misc('month = dec').date)).toBe('2026-12-01');
     expect(iso(misc('month = {11 Dec}').date)).toBe('2026-12-11');
+  });
+
+  it.each(['13', '0', 'Dcember', 'Spring'])('rejects the month "%s"', (month) => {
+    expect(() => misc(`month = {${month}}`)).toThrow(/publications\.bib: key month ".*" is not a month/);
   });
 
   it('requires a date', () => {

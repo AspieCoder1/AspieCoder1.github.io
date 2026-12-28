@@ -43,7 +43,10 @@ export const nameOf = (n: Name) =>
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
-/** biblatex `date`, else `year` + `month` (a number, a name, or PMLR's "11 Dec") + `day`. */
+/**
+ * biblatex `date`, else `year` + `month` (a number, a name, or PMLR's "11 Dec" or "06--11 Aug")
+ * + `day`. Throws if the month is not one, rather than guessing January.
+ */
 export function parseDate(f: Record<string, unknown>): Date | undefined {
   const date = typeof f.date === 'string' ? f.date.split('/')[0] : undefined;
   if (date && /^\d{4}(-\d{2}){0,2}$/.test(date)) {
@@ -53,9 +56,10 @@ export function parseDate(f: Record<string, unknown>): Date | undefined {
   const year = Number(f.year);
   if (!year) return undefined;
   const monthField = String(f.month ?? '').trim().toLowerCase();
-  const dayInMonth = monthField.match(/^(\d{1,2})\s+([a-z]+)/);
+  const dayInMonth = monthField.match(/^(\d{1,2})(?:\s*[-–]+\s*\d{1,2})?\s+([a-z]+)/);
   const monthText = dayInMonth ? dayInMonth[2] : monthField;
-  const month = /^\d+$/.test(monthText) ? Number(monthText) - 1 : Math.max(0, MONTHS.indexOf(monthText.slice(0, 3)));
+  const month = /^\d+$/.test(monthText) ? Number(monthText) - 1 : monthText ? MONTHS.indexOf(monthText.slice(0, 3)) : 0;
+  if (month < 0 || month > 11) throw new Error(`month "${f.month}" is not a month`);
   const day = Number(f.day) || Number(dayInMonth?.[1]) || 1;
   return new Date(Date.UTC(year, month, day));
 }
@@ -124,7 +128,12 @@ export function papersFromBibtex(source: string, settings: PaperSettings = {}): 
           throw new Error(`publications.bib: ${entry.key} ${field} has a bare "%", which BibTeX reads as a comment. Write it as \\%.`);
         }
       }
-      const date = parseDate(f);
+      let date: Date | undefined;
+      try {
+        date = parseDate(f);
+      } catch (e) {
+        throw new Error(`publications.bib: ${entry.key} ${(e as Error).message}`);
+      }
       if (!date) throw new Error(`publications.bib: ${entry.key} needs a date or year`);
       const s = settings[entry.key] ?? {};
       return {
