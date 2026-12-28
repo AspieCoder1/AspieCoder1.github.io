@@ -1,6 +1,6 @@
 /**
- * Checks on the built site in dist/. Run `npm run build` first
- * (`npm run test:site` does both).
+ * Checks on the built site in dist/. Run `pnpm build` first
+ * (`pnpm test:site` does both).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,7 +23,7 @@ const attr = (page: string, name: string) =>
   [...page.matchAll(new RegExp(`\\s${name}="([^"]*)"`, 'g'))].map((m) => m[1]);
 
 beforeAll(() => {
-  if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error('dist/ not found: run `npm run build` first');
+  if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error('dist/ not found: run `pnpm build` first');
   for (const [url, file] of Object.entries(pages)) html[url] = fs.readFileSync(path.join(dist, file), 'utf8');
 });
 
