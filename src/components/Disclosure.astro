@@ -1,0 +1,9 @@
+---
+/** A pill-shaped button that expands to show more, such as an abstract. */
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<details class="min-w-0 open:basis-full">
+  <summary class="inline-block cursor-pointer list-none rounded-full border border-gray-300 px-2.5 py-0.5 text-xs font-medium hover:border-gray-500 dark:border-gray-700 dark:hover:border-gray-500">{label}</summary>
+  <slot />
+</details>

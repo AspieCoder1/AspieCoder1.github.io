@@ -8,11 +8,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run tests/unit",
+    "test": "vitest run tests/unit tests/components",
     "test:site": "astro build && vitest run tests/site",
-    "test:watch": "vitest tests/unit"
+    "test:watch": "vitest tests/unit tests/components"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@retorquere/bibtex-parser": "^16.0.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",

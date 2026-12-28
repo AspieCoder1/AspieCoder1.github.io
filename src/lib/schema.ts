@@ -8,7 +8,6 @@
  */
 import { z } from 'zod';
 
-
 const text = z.string().trim().min(1, 'must not be empty');
 
 /** https://…, mailto:…, or a site path such as /uploads/thesis.pdf */

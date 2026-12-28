@@ -37,6 +37,7 @@ The files are loaded as Astro [content collections](https://docs.astro.build/en/
 - experience or education not listed newest first
 - a link that isn't `https://`, `mailto:` or a site path
 - an image file that doesn't exist
+- a BibTeX `month` that isn't a month
 
 ## Adding a paper
 
@@ -88,13 +89,15 @@ To change the picture, replace `src/assets/avatar.webp` (square, at least 320×3
 
 The browser tab icon is the "LB" monogram in `public/favicon.svg`. `public/favicon.png` (64×64) is the same icon for browsers without SVG icon support, so update both together.
 
+`public/share.png` (1200×630) is the preview shown when the site is shared on LinkedIn, Slack and similar. It has my name and picture on it.
+
 ## Tests
 
 ```sh
 pnpm check        # type-checks the .astro and .ts files
-pnpm test         # parser, formatting and content checks (fast, no build needed)
+pnpm test         # parser, formatting, content and component checks (fast, no build needed)
 pnpm test:site    # builds the site, then checks the pages in dist/
-pnpm test:watch   # re-runs unit tests as you edit
+pnpm test:watch   # re-runs the same tests as you edit
 ```
 
 - `tests/unit/papers.test.ts`: BibTeX to papers: LaTeX clean-up, author names, dates, venues, links, Cite output and errors.
@@ -106,8 +109,10 @@ pnpm test:watch   # re-runs unit tests as you edit
   - no local file paths in the BibTeX
   - a unique start time for each talk
   - date, author-list and Markdown formatting
+- `tests/components/components.test.ts`: components rendered on their own with Astro's [container API](https://docs.astro.build/en/reference/container-reference/), for cases the real content may not use, such as a talk with no image or a paper with no abstract.
 - `tests/site/site.test.ts`: the built pages, including:
   - title, description, canonical URL and a single main heading
+  - a link preview image, sitemap, `robots.txt` and 404 page
   - no broken local links or anchors
   - alt attributes on images
   - external links that open safely in a new tab
@@ -115,7 +120,7 @@ pnpm test:watch   # re-runs unit tests as you edit
   - no `undefined` or `Invalid Date` shown
   - no local Zotero paths published
 
-CI runs the type check and both suites on every pull request and before every deploy.
+CI runs the type check and all the tests on every pull request and before every deploy.
 
 ## Structure
 
@@ -123,8 +128,10 @@ CI runs the type check and both suites on every pull request and before every de
 src/
   pages/index.astro         homepage: about, featured paper, publications, talks
   pages/experience.astro    experience and education timeline
-  layouts/Base.astro        <head>, header, footer, dark mode
-  components/               Header (with mobile menu), PaperItem, TalkItem, LinkPills, Section
+  pages/404.astro           shown for missing pages
+  layouts/Base.astro        <head>, link previews, header, footer, dark mode
+  components/               Header (with mobile menu), PaperItem, TalkItem, LinkPills, Section,
+                            Timeline, TimelineItem, Disclosure (expandable abstract/cite)
   content.config.ts         content collections: profile, talks, papers
   lib/content.ts            the collections' data, for pages
   lib/schema.ts             Zod schemas for the data files
@@ -134,12 +141,13 @@ src/
 tests/
   content.ts                loads the content as the collections do, for tests
   unit/                     parser, formatting and content tests
+  components/               components rendered on their own
   site/                     checks on the built site
 ```
 
 ## Reusing this site
 
-Replace the content in `src/data/`, `src/assets/` and `public/`, then change the site URL, which is written in `astro.config.mjs` (`site`) and `tests/site/site.test.ts` (the canonical URL check).
+Replace the content in `src/data/`, `src/assets/` and `public/`, then change the site URL, which is written in `astro.config.mjs` (`site`), `public/robots.txt` and `tests/site/site.test.ts`.
 
 ## Licence
 
@@ -148,3 +156,5 @@ The code is MIT-licensed. The content (my profile, papers, talks, images and PDF
 ## Deployment
 
 Every push to `main` runs `.github/workflows/publish.yaml`, which builds the site and deploys `dist/` to GitHub Pages. Pull requests run the same build without deploying.
+
+[Dependabot](https://docs.github.com/en/code-security/dependabot) opens pull requests for dependency updates monthly (`.github/dependabot.yml`).
