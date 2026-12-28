@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { authorList, dateRange, fullDate, md, monthYear, time } from '../../src/lib/format';
-import { papers, profile, root, talks } from '../content';
+import { papers, profile, read, root, talks } from '../content';
 
 /** Site-path links must point to a file that exists in public/. */
 function expectFileForLink(url: string) {
@@ -65,6 +65,10 @@ describe('publications.bib and papers.yaml', () => {
 
   it('publishes no local file paths', () => {
     for (const p of papers) expect(p.citation, p.key).not.toMatch(/\/Users\/|Zotero/);
+  });
+
+  it('keeps Zotero file paths out of publications.bib, which is public on GitHub', () => {
+    expect(read('src/data/publications.bib')).not.toMatch(/^\s*file\s*=|\/Users\//im);
   });
 });
 

@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "test": "vitest run tests/unit",
     "test:site": "astro build && vitest run tests/site",
     "test:watch": "vitest tests/unit"
@@ -28,7 +29,9 @@
     "node": "22.24.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.8",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
 }

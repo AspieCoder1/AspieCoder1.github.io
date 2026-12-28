@@ -7,7 +7,7 @@ import Section from '../components/Section.astro';
 import TalkItem from '../components/TalkItem.astro';
 import avatar from '../assets/avatar.png';
 import { papers, profile, talks } from '../lib/content';
-import { authorList, md, monthYear } from '../lib/format';
+import { md, monthYear } from '../lib/format';
 
 const featured = papers.find((p) => p.featured);
 const featuredImage = featured?.image;

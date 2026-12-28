@@ -46,28 +46,63 @@ The BibTeX is read by [`@retorquere/bibtex-parser`](https://github.com/retorquer
 - **Date**: biblatex `date`, or `year` + `month`, used to sort newest first
 - **Links**: `pdf`, arXiv `eprint`, `doi` and `url`
 - **Abstract**
-- **Cite**: the entry's original BibTeX in the usual field order, without `file`, `abstract`, `urldate` and `keywords`, so local Zotero paths are never published
+- **Cite**: the entry's original BibTeX in the usual field order, without `file`, `abstract`, `urldate` and `keywords`, so local Zotero paths never reach the site
+
+Delete the `file` field from Zotero exports before committing: this repository is public, and a test rejects it.
 
 A bare `%` in BibTeX starts a comment and silently cuts off the rest of the line. PMLR's exports contain these, so the build stops and asks for `\%` instead.
+
+## Adding a talk
+
+Add an entry at the top of `src/data/talks.yaml`. Only `title`, `event` and `start` are required:
+
+```yaml
+- title: My talk
+  event: Some Seminar Series
+  location: Cambridge, UK
+  start: 2026-01-15T14:00            # local time
+  end: 2026-01-15T15:00
+  image: ../assets/talks/my-talk.jpeg
+  summary: One line about the talk.
+  abstract: >-
+    The full abstract, shown when expanded.
+  links:
+    - label: Slides
+      url: /slides/my_talk.pdf
+```
+
+Put the image in `src/assets/talks/` and the slides in `public/slides/`. Give each talk a different `start`, as it is used as the talk's id.
+
+## Updating my role
+
+In `src/data/profile.yaml`:
+
+1. Add an `end` date to the current job under `experience`. Only one job can be without one.
+2. Add the new job above it, without an `end`.
+3. Update `role` and `organisation` at the top of the file, and `description` and `bio` if they mention the old job.
+
+To change the photo, replace `src/assets/avatar.png` (800×800) and `public/favicon.png` (64×64).
 
 ## Tests
 
 ```sh
+npm run check       # type-checks the .astro and .ts files
 npm test            # parser, formatting and content checks (fast, no build needed)
 npm run test:site   # builds the site, then checks the pages in dist/
 npm run test:watch  # re-runs unit tests as you edit
 ```
 
 - `tests/unit/papers.test.ts`: BibTeX to papers: LaTeX clean-up, author names, dates, venues, links, Cite output and errors.
-- `tests/unit/schema.test.ts`: the real content files pass the Zod schemas, and the schemas reject misspelled fields, bad dates and links, and end dates before starts.
+- `tests/unit/schema.test.ts`: the real content files pass the Zod schemas, and the schemas reject misspelled fields, bad dates and links, end dates before starts, entries not listed newest first, and LaTeX left in paper titles.
 - `tests/unit/data.test.ts`: checks across files in `src/data/`:
-  - newest-first order
   - `papers.yaml` keys that exist in the BibTeX
   - images and linked PDFs that exist
   - my name spelled the same on every paper
-  - no LaTeX left in titles
+  - no local file paths in the BibTeX
+  - a unique start time for each talk
+  - date, author-list and Markdown formatting
 - `tests/site/site.test.ts`: the built pages, including:
-  - title, description and canonical URL
+  - title, description, canonical URL and a single main heading
   - no broken local links or anchors
   - alt attributes on images
   - external links that open safely in a new tab
@@ -75,7 +110,7 @@ npm run test:watch  # re-runs unit tests as you edit
   - no `undefined` or `Invalid Date` shown
   - no local Zotero paths published
 
-CI runs both suites on every pull request and before every deploy.
+CI runs the type check and both suites on every pull request and before every deploy.
 
 ## Structure
 
@@ -96,6 +131,10 @@ tests/
   unit/                     parser, formatting and content tests
   site/                     checks on the built site
 ```
+
+## Reusing this site
+
+Replace the content in `src/data/`, `src/assets/` and `public/`, then change the site URL, which is written in `astro.config.mjs` (`site`) and `tests/site/site.test.ts` (the canonical URL check).
 
 ## Licence
 
