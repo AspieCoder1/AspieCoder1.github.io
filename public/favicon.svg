@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>LB</title>
+  <rect width="64" height="64" rx="14" fill="#007a55"/>
+  <g fill="#fff" fill-rule="evenodd" transform="translate(-1.25)">
+    <path d="M10 16H24V20.5H20.5V43H26.5V37H31V48H10V43.5H13.5V20.5H10Z"/>
+    <path d="M33 16H46C52 16 55 19 55 24C55 27.5 53.2 30 50 31.2C54 32.2 56.5 35 56.5 39.3C56.5 45 52.8 48 46.5 48H33V43.5H36.5V20.5H33ZM43.5 20.8V29.3H45C47.3 29.3 48.2 27.7 48.2 25S47.3 20.8 45 20.8ZM43.5 33.7V43.2H45.5C48.2 43.2 49.3 41.6 49.3 38.4S48.2 33.7 45.5 33.7Z"/>
+  </g>
+</svg>

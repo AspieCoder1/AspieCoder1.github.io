@@ -21,7 +21,9 @@ const pageTitle = title ? `${title} | ${profile.name}` : profile.name;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="/favicon.png" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       // Apply the saved or system theme before first paint to avoid a flash.
       const saved = localStorage.getItem('theme');

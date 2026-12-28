@@ -28,6 +28,6 @@ SOFTWARE.
 
 ## Content
 
-The MIT License does not cover the site's content: the text and data in `src/data/`, the images in `src/assets/`, the picture in `public/favicon.png`, and the documents in `public/uploads/` and `public/slides/`. This content is © Luke Braithwaite, all rights reserved, unless a file says otherwise. Published papers remain under the terms of their publishers and co-authors.
+The MIT License does not cover the site's content: the text and data in `src/data/`, the images in `src/assets/`, the icons in `public/`, and the documents in `public/uploads/` and `public/slides/`. This content is © Luke Braithwaite, all rights reserved, unless a file says otherwise. Published papers remain under the terms of their publishers and co-authors.
 
 If you reuse this site's code as a template, replace the content with your own.
