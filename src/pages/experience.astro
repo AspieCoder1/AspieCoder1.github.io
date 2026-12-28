@@ -8,6 +8,7 @@ import { dateRange, md } from '../lib/format';
 const prose = 'prose prose-sm prose-gray mt-3 max-w-none dark:prose-invert prose-p:my-2 prose-ul:my-2 prose-li:my-0.5';
 ---
 <Base title="Experience" description={`Experience and education of ${profile.name}.`}>
+  <h1 class="sr-only">Experience and education</h1>
   <Section title="Experience">
     <ol class="relative space-y-10 border-l border-emerald-600/30 pl-6 dark:border-emerald-400/30">
       {profile.experience.map((job) => (

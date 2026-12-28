@@ -36,6 +36,10 @@ describe.each(Object.keys(pages))('%s', (url) => {
     expect(page).toContain(`<link rel="canonical" href="https://aspiecoder1.github.io${url}"`);
   });
 
+  it('has exactly one main heading', () => {
+    expect(html[url].match(/<h1\b/g)).toHaveLength(1);
+  });
+
   it('has no broken local links or images', () => {
     const page = html[url];
     for (const ref of [...attr(page, 'href'), ...attr(page, 'src'), ...attr(page, 'srcset').flatMap((s) => s.split(',').map((c) => c.trim().split(' ')[0]))]) {
