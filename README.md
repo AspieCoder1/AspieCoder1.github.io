@@ -4,13 +4,16 @@ My personal academic website, built with [Astro](https://astro.build) and [Tailw
 
 ## Local development
 
-Requires Node.js 22.23 or newer. [Volta](https://volta.sh) picks the pinned version from `package.json` automatically.
+Requires Node.js and [pnpm](https://pnpm.io/installation) 10 or newer. The versions used here and in CI are pinned:
+
+- **Node.js** in `.node-version`. With [fnm](https://github.com/Schniz/fnm) set up in your shell (`fnm env --use-on-cd`), run `fnm install` once and it switches to that version whenever you enter the project.
+- **pnpm** in `packageManager` in `package.json`. pnpm downloads and uses that version automatically.
 
 ```sh
-npm install
-npm run dev       # http://localhost:4321, reloads as you edit
-npm run build     # static site in dist/
-npm run preview   # serve dist/
+pnpm install
+pnpm dev       # http://localhost:4321, reloads as you edit
+pnpm build     # static site in dist/
+pnpm preview   # serve dist/
 ```
 
 ## Where things live
@@ -86,10 +89,10 @@ To change the photo, replace `src/assets/avatar.png` (800×800) and `public/favi
 ## Tests
 
 ```sh
-npm run check       # type-checks the .astro and .ts files
-npm test            # parser, formatting and content checks (fast, no build needed)
-npm run test:site   # builds the site, then checks the pages in dist/
-npm run test:watch  # re-runs unit tests as you edit
+pnpm check        # type-checks the .astro and .ts files
+pnpm test         # parser, formatting and content checks (fast, no build needed)
+pnpm test:site    # builds the site, then checks the pages in dist/
+pnpm test:watch   # re-runs unit tests as you edit
 ```
 
 - `tests/unit/papers.test.ts`: BibTeX to papers: LaTeX clean-up, author names, dates, venues, links, Cite output and errors.
