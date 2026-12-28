@@ -95,9 +95,9 @@ The browser tab icon is the "LB" monogram in `public/favicon.svg`. `public/favic
 
 ```sh
 pnpm check        # type-checks the .astro and .ts files
-pnpm test         # parser, formatting and content checks (fast, no build needed)
+pnpm test         # parser, formatting, content and component checks (fast, no build needed)
 pnpm test:site    # builds the site, then checks the pages in dist/
-pnpm test:watch   # re-runs unit tests as you edit
+pnpm test:watch   # re-runs the same tests as you edit
 ```
 
 - `tests/unit/papers.test.ts`: BibTeX to papers: LaTeX clean-up, author names, dates, venues, links, Cite output and errors.
@@ -109,6 +109,7 @@ pnpm test:watch   # re-runs unit tests as you edit
   - no local file paths in the BibTeX
   - a unique start time for each talk
   - date, author-list and Markdown formatting
+- `tests/components/components.test.ts`: components rendered on their own with Astro's [container API](https://docs.astro.build/en/reference/container-reference/), for cases the real content may not use, such as a talk with no image or a paper with no abstract.
 - `tests/site/site.test.ts`: the built pages, including:
   - title, description, canonical URL and a single main heading
   - a link preview image, sitemap, `robots.txt` and 404 page
@@ -119,7 +120,7 @@ pnpm test:watch   # re-runs unit tests as you edit
   - no `undefined` or `Invalid Date` shown
   - no local Zotero paths published
 
-CI runs the type check and both suites on every pull request and before every deploy.
+CI runs the type check and all the tests on every pull request and before every deploy.
 
 ## Structure
 
@@ -140,6 +141,7 @@ src/
 tests/
   content.ts                loads the content as the collections do, for tests
   unit/                     parser, formatting and content tests
+  components/               components rendered on their own
   site/                     checks on the built site
 ```
 
