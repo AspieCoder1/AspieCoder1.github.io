@@ -189,8 +189,8 @@ importers:
         specifier: ^3.7.8
         version: 3.7.8
       '@retorquere/bibtex-parser':
-        specifier: ^16.0.1
-        version: 16.0.1
+        specifier: ^17.1.1
+        version: 17.1.1
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
@@ -680,8 +680,8 @@ packages:
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
 
-  '@retorquere/bibtex-parser@16.0.1':
-    resolution: {integrity: sha512-bFEYvaWAcafzX39p9t644A3udDcvQKWl/QBM/+eRSWb20eJDHvCKg/TaCbLXbzCw0JcECYdOO6QRwV0jQ12vBg==}
+  '@retorquere/bibtex-parser@17.1.1':
+    resolution: {integrity: sha512-GuzLtTyAqfxq3aiQnN4eflyRq5Zli57CWnXD2sOO1eNP1BgY8eLRZvWRZz916Ls8LuOGsfqwjF2U+wihTpUW2w==}
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
@@ -2604,7 +2604,7 @@ snapshots:
 
   '@oxc-project/types@0.164.0': {}
 
-  '@retorquere/bibtex-parser@16.0.1': {}
+  '@retorquere/bibtex-parser@17.1.1': {}
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true
